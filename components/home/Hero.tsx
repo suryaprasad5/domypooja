@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
+import { Sa } from '@/components/shared/Sa'
+import { TITLES } from '@/data/sanskrit'
 
 const YagnaKunda = dynamic(() => import('./YagnaKunda'), { ssr: false })
 
@@ -123,18 +125,21 @@ function FreeMuhurtamBadge() {
 
 function HeroHeading({ mobile }: { mobile?: boolean }) {
   return (
+    <>
     <h1 style={{
       fontFamily:'var(--font-display)',
       fontSize: mobile ? 'clamp(2.2rem,9vw,3rem)' : 'clamp(2rem,3.6vw,3.8rem)',
       fontWeight:700, lineHeight:1.08,
       color:'var(--text-dark)', letterSpacing:'-0.5px',
-      marginBottom: mobile ? 12 : 14,
+      marginBottom: 2,
     }}>
       Book{' '}
       <em style={{ fontStyle:'italic', color:'var(--saffron)' }}>Verified Purohits</em>
       <br />for{' '}
       <span style={{ color:'var(--teal)', fontStyle:'normal' }}>Sacred Ceremonies</span>
     </h1>
+    <Sa t="Book Verified Purohits for Sacred Ceremonies" size="md" mb={mobile ? 12 : 14} />
+    </>
   )
 }
 
@@ -197,7 +202,12 @@ function HeroSearch({ puja, city, setPuja, setCity, onBook, mobile }: {
         color:'white', border:'none', borderRadius:10, fontFamily:'var(--font-body)',
         fontSize:'0.9rem', fontWeight:700, cursor:'pointer',
         boxShadow:'0 4px 14px rgba(249,115,22,0.3)',
-      }}>Book Now ✦</button>
+      }}>
+        <span style={{ display:'flex', flexDirection:'column', alignItems:'center', lineHeight:1.15 }}>
+          Book Now ✦
+          <span lang="sa" style={{ fontFamily:'var(--font-devan)', fontSize:'0.68rem', fontWeight:500, opacity:0.95 }}>{TITLES['Book Now']}</span>
+        </span>
+      </button>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { Sa, SaInline } from '@/components/shared/Sa'
 const TESTIS = [
   { initial:'G', teal:false, name:'Gayatri Hela P',        role:'Founder — New Reseda Lifesciences', text:'So authentic! They identified a Purohit from our exact sect who understood our requirements perfectly. Every syllable of the mantra chanting was divine. After a long time I had a truly peaceful puja.' },
   { initial:'P', teal:true,  name:'Pavan Kumar',            role:'Entrepreneur — Jain Farms',         text:'Conducting a Puja was so daunting for me. DoMyPooja did everything — arranged Purohits/Pandits, samagri, explained rituals. All I had to do was be present at the given time. Highly recommend!' },
@@ -11,8 +12,9 @@ export default function Testimonials() {
     <section style={{ background:'var(--ivory-warm)',padding:'100px 8%',position:'relative',overflow:'hidden' }}>
       <div style={{ position:'absolute',top:'-10%',left:'-4%',fontFamily:'var(--font-display)',fontSize:'40vw',color:'rgba(249,115,22,0.04)',lineHeight:1,pointerEvents:'none',userSelect:'none' }}>"</div>
       <div style={{ textAlign:'center',marginBottom:64,position:'relative' }}>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Customer Stories ✦</div>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Customer Stories <SaInline t={"Customer Stories"} /> ✦</div>
         <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)' }}>What Our Devotees Say</h2>
+<Sa t={"What Our Devotees Say"} tone="light" size="md" mb={4} />
         <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'20px auto' }} />
         <p style={{ fontSize:'1.05rem',color:'var(--text-muted)',maxWidth:540,margin:'0 auto' }}>Thousands of families across India trust DoMyPooja for their most sacred ceremonies.</p>
       </div>

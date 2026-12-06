@@ -2,6 +2,7 @@ import Link from 'next/link'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
 import { MOTTO } from '@/lib/config'
+import Brand from '@/components/shared/Brand'
 
 const popularPujas = [
   { href:'/puja/gruhapravesha',       label:'Gruhapravesha Pooja' },
@@ -37,9 +38,9 @@ export default function Footer() {
       <div style={{ display:'grid', gridTemplateColumns:'2.2fr 1fr 1fr 1fr', gap:56, marginBottom:56 }} className="footer-grid">
         <div>
           <div style={{ fontFamily:'var(--font-display)', fontSize:'1.7rem', fontWeight:700, color:'white', marginBottom:4 }}>
-            Do<span style={{ color:'var(--saffron)' }}>My</span>Pooja
+            <Brand tone="dark" />
           </div>
-          <div lang="sa" title={MOTTO.en} style={{ fontFamily:'var(--font-devan)', fontSize:'0.95rem', color:'#FDBA74' }}>{MOTTO.sa}</div>
+          <div lang="sa" title={MOTTO.en} style={{ fontFamily:'var(--font-devan)', fontSize:'1.12rem', color:'#FDBA74' }}>{MOTTO.sa}</div>
           <div style={{ fontSize:'0.72rem', color:'rgba(255,255,255,0.45)', marginBottom:14 }}>{MOTTO.roman} — {MOTTO.en}</div>
           <p style={{ fontSize:'0.85rem', lineHeight:1.75, marginBottom:16 }}>
             Bengaluru&apos;s trusted platform for sacred, hassle-free Pooja services. Verified Purohits/Pandits · Saamagri & Alankara arranged on request · Shodasha Samskaras, Homas & General Poojas.

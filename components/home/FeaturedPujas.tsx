@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { POPULAR } from '@/data/services'
+import { Sa, SaInline, SaName } from '@/components/shared/Sa'
 
 const TABS = ['All Pujas','Griha Pravesh','Homas','Festival','Life Events','Shanti & Remedies']
 
@@ -10,8 +11,9 @@ export default function FeaturedPujas() {
   return (
     <section style={{ background:'var(--ivory)',padding:'100px 8%' }}>
       <div style={{ textAlign:'center',marginBottom:64 }}>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Most Booked ✦</div>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Most Booked <SaInline t={"Most Booked"} /> ✦</div>
         <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)' }}>Featured Puja Services</h2>
+<Sa t={"Featured Puja Services"} tone="light" size="md" mb={4} />
         <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'20px auto' }} />
         <p style={{ fontSize:'1.05rem',color:'var(--text-muted)',maxWidth:540,margin:'0 auto' }}>Authentic Vedic ceremonies performed by verified Purohits/Pandits. Saamagri arranged if opted (incl. Alankara/Decoration).</p>
       </div>
@@ -37,7 +39,8 @@ export default function FeaturedPujas() {
               )}
             </div>
             <div style={{ padding:'18px 20px' }}>
-              <div style={{ fontFamily:'var(--font-display)',fontSize:'1.05rem',fontWeight:600,color:'var(--text-dark)',marginBottom:6,lineHeight:1.3 }}>{p.name}</div>
+              <div style={{ fontFamily:'var(--font-display)',fontSize:'1.05rem',fontWeight:600,color:'var(--text-dark)',marginBottom:2,lineHeight:1.3 }}>{p.name}</div>
+              <SaName id={p.id} mb={8} />
               {p.description && <div style={{ fontSize:'0.8rem',color:'var(--text-muted)',lineHeight:1.55,marginBottom:16 }}>{p.description.slice(0,70)}…</div>}
               <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between' }}>
                 <div style={{ fontSize:'0.8rem',color:'var(--text-faint)' }}>From <strong style={{ color:'var(--saffron)',fontSize:'1.05rem' }}>{p.price.split('–')[0].trim()}</strong></div>

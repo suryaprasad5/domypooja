@@ -6,6 +6,7 @@ import { LANGUAGES, TIME_SLOTS } from '@/lib/config'
 import { label, input, errorBox } from '@/components/auth/styles'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
+import { Sa, SaName } from '@/components/shared/Sa'
 
 interface Item { serviceId: string; serviceName: string; packageName: string | null; priceRange: string | null }
 interface Defaults { addressLine: string; area: string; pincode: string; language: string; firstTime: boolean }
@@ -57,6 +58,7 @@ export default function CartClient({ initialItems, defaults }: { initialItems: I
         <div style={{ ...card, maxWidth: 560, margin: '30px auto', textAlign: 'center', padding: 36 }}>
           <div style={{ fontSize: '3rem' }}>🙏</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.9rem', color: 'var(--text-dark)', margin: '6px 0' }}>Request saved!</h1>
+<Sa t={"Request saved!"} tone="light" size="lg" mb={4} />
           <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: 6 }}>
             Your order <strong>{done.orderNo}</strong> is in your account. Please send the pre-filled message on WhatsApp so we can confirm the details and exact pricing.
           </p>
@@ -73,6 +75,7 @@ export default function CartClient({ initialItems, defaults }: { initialItems: I
         <div style={{ ...card, maxWidth: 520, margin: '30px auto', textAlign: 'center', padding: 36 }}>
           <div style={{ fontSize: '3rem' }}>🛒</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--text-dark)', margin: '6px 0' }}>Your cart is empty</h1>
+<Sa t={"Your cart is empty"} tone="light" size="lg" mb={4} />
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: 20 }}>Add poojas from our services and come back to check out.</p>
           <Link href="/puja-services" style={{ display: 'inline-block', padding: '12px 28px', borderRadius: 999, background: 'var(--saffron)', color: 'white', fontWeight: 700, textDecoration: 'none' }}>Browse services</Link>
         </div>
@@ -90,7 +93,8 @@ export default function CartClient({ initialItems, defaults }: { initialItems: I
   return (
     <section style={wrap}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem,4vw,2.4rem)', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 6 }}>My cart &amp; checkout</h1>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem,4vw,2.4rem)', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 2 }}>My cart &amp; checkout</h1>
+<Sa t={"My cart & checkout"} tone="light" size="lg" mb={6} />
         <div style={{ marginBottom: 22 }}><SanskritQuote quote={Q.shraddhaya} align="left" compact /></div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 420px', gap: 26, alignItems: 'start' }} className="cart-layout">
           <div style={card}>
@@ -99,6 +103,7 @@ export default function CartClient({ initialItems, defaults }: { initialItems: I
               <div key={i.serviceId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '14px 0', borderBottom: '1px dashed var(--border)' }}>
                 <div>
                   <Link href={`/puja/${i.serviceId}`} style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-dark)', textDecoration: 'none' }}>{i.serviceName}</Link>
+                  <SaName id={i.serviceId} size="xs" mb={2} />
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-faint)', marginTop: 2 }}>
                     {i.packageName ? `${i.packageName} package · ` : ''}<span style={{ color: 'var(--saffron-deep)' }}>{i.priceRange}</span>
                   </div>
@@ -113,6 +118,7 @@ export default function CartClient({ initialItems, defaults }: { initialItems: I
 
           <form onSubmit={checkout} style={{ ...card, display: 'grid', gap: 14 }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>Ceremony details</h2>
+<Sa t={"Ceremony details"} tone="light" size="md" mb={4} />
             {error && <div style={errorBox} role="alert">{error}</div>}
 
             {check('muhurtam', 'Help me fix the Muhurtam', defaults.firstTime ? '🎁 FREE for your first booking — we will suggest an auspicious day' : 'We will suggest an auspicious day')}

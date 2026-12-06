@@ -1,14 +1,11 @@
 import Link from 'next/link'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
-const POSTS = [
-  { emoji:'🏠', bg:'linear-gradient(135deg,#FEF3C7,#FED7AA)', cat:'Ceremony Guide', date:'Mar 15, 2026', title:'Griha Pravesh Puja: A Complete Guide to Your Housewarming Ceremony', excerpt:'Everything you need to know — the significance, right muhurat, and how to prepare your home for this sacred ceremony.' },
-  { emoji:'🌺', bg:'linear-gradient(135deg,#CCFBF1,rgba(15,118,110,0.2))', cat:'Festival', date:'Mar 10, 2026', title:'Significance of Satyanarayan Puja: Why Every Hindu Home Should Perform It', excerpt:'Satyanarayan Puja is one of the most beloved home ceremonies in India. Learn about its story, benefits and how to arrange it.' },
-  { emoji:'🔥', bg:'linear-gradient(135deg,#FEF3C7,rgba(180,83,9,0.12))', cat:'Homa Guide', date:'Mar 5, 2026', title:'Homa vs Puja: Understanding the Difference and When to Choose Each', excerpt:'Many devotees confuse a Homa with a regular Puja. This guide explains the distinction and helps you choose the right ceremony.' },
-  { emoji:'🐘', bg:'linear-gradient(135deg,#FEF3C7,rgba(249,115,22,0.15))', cat:'Ceremony Guide', date:'Feb 20, 2026', title:'Maha Ganapati Homa: Why It\'s Performed & What to Expect', excerpt:'The Maha Ganapati Homa is one of the most powerful fire rituals. Learn about the procedure, benefits, and ideal occasions.' },
-  { emoji:'🌟', bg:'linear-gradient(135deg,#F5F3FF,#EDE9FE)', cat:'Astrology', date:'Feb 14, 2026', title:'Navagraha Puja: How Planetary Remedies Can Transform Your Life', excerpt:'The nine planets profoundly influence our lives. This guide explains how Navagraha Puja works and what to expect.' },
-  { emoji:'📿', bg:'linear-gradient(135deg,#CCFBF1,rgba(15,118,110,0.15))', cat:'Vedic Traditions', date:'Feb 7, 2026', title:'The 16 Hindu Samskaras: Life Ceremonies Every Devotee Should Know', excerpt:'From Garbhadhana to Antyesti, the 16 Samskaras mark key milestones of human life. A complete guide.' },
-]
+import { Sa, SaInline } from '@/components/shared/Sa'
+import { POSTS as BLOG, readMinutes } from '@/data/blog'
+const ALL = BLOG.map(p => ({ slug: p.slug, emoji: p.emoji, bg: p.bg, cat: p.category, date: p.date, title: p.title, excerpt: p.excerpt, mins: readMinutes(p) }))
+const FEATURED = ALL[0]
+const POSTS = ALL.slice(1)
 const CATS = ['All Articles','Ceremony Guides','Festival Guides','Homa & Havans','Vedic Traditions','E-Puja & NRI','Astrology']
 export default function BlogPage() {
   return (
@@ -17,8 +14,9 @@ export default function BlogPage() {
         <div style={{ position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',pointerEvents:'none' }}>
           <span style={{ fontFamily:'var(--font-devan)',fontSize:'50vw',color:'rgba(255,255,255,0.025)',lineHeight:1 }}>ॐ</span>
         </div>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ Vedic Knowledge Hub ✦</div>
-        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom:16 }}>DoMyPooja Blog</h1>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ Vedic Knowledge Hub <SaInline t={"Vedic Knowledge Hub"} /> ✦</div>
+        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom: 2 }}>DoMyPooja Blog</h1>
+<Sa t={"DoMyPooja Blog"} tone="dark" size="lg" mb={16} />
         <p style={{ fontSize:'1.05rem',color:'rgba(255,255,255,0.65)',maxWidth:540,margin:'0 auto 28px' }}>Guides, rituals, festival significance and Vedic wisdom — everything you need to deepen your spiritual journey.</p>
         <div style={{ margin:'0 auto 24px' }}><SanskritQuote quote={Q.uttishthata} variant="dark" /></div>
         <div style={{ display:'flex',alignItems:'center',gap:8,justifyContent:'center',fontSize:'0.8rem',color:'rgba(255,255,255,0.5)' }}>
@@ -39,15 +37,15 @@ export default function BlogPage() {
               <div style={{ background:'linear-gradient(135deg,#FEF3C7,#FED7AA)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'6rem',minHeight:260 }}>🏠</div>
               <div style={{ padding:'36px 32px',display:'flex',flexDirection:'column',justifyContent:'center' }}>
                 <span style={{ display:'inline-block',background:'var(--saffron)',color:'white',fontSize:'0.72rem',fontWeight:700,letterSpacing:1,textTransform:'uppercase',padding:'4px 12px',borderRadius:'999px',marginBottom:14 }}>✦ Featured Article</span>
-                <div style={{ fontSize:'0.76rem',color:'var(--text-faint)',marginBottom:12 }}>Rajesh Iyer · Mar 15, 2026 · 8 min read</div>
-                <div style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,color:'var(--text-dark)',lineHeight:1.25,marginBottom:14 }}>Griha Pravesh Puja: A Complete Guide to Your Sacred Housewarming Ceremony</div>
-                <p style={{ fontSize:'0.88rem',color:'var(--text-muted)',lineHeight:1.7,marginBottom:22 }}>Everything you need to know about Griha Pravesh — the significance, rituals, auspicious timing, regional variations, and how to prepare your home.</p>
-                <a href="#" style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'13px 28px',borderRadius:'999px',background:'linear-gradient(135deg,var(--saffron),#C2540A)',color:'white',fontWeight:600,fontSize:'0.9rem',textDecoration:'none',width:'fit-content' }}>Read Full Article →</a>
+                <div style={{ fontSize:'0.76rem',color:'var(--text-faint)',marginBottom:12 }}>DoMyPooja Editorial Team · {FEATURED.date} · {FEATURED.mins} min read</div>
+                <div style={{ fontFamily:'var(--font-display)',fontSize:'1.5rem',fontWeight:700,color:'var(--text-dark)',lineHeight:1.25,marginBottom:14 }}>{FEATURED.title}</div>
+                <p style={{ fontSize:'0.88rem',color:'var(--text-muted)',lineHeight:1.7,marginBottom:22 }}>{FEATURED.excerpt}</p>
+                <Link href={`/blog/${FEATURED.slug}`} style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'13px 28px',borderRadius:'999px',background:'linear-gradient(135deg,var(--saffron),#C2540A)',color:'white',fontWeight:600,fontSize:'0.9rem',textDecoration:'none',width:'fit-content' }}>Read Full Article →</Link>
               </div>
             </div>
             <div style={{ display:'flex',flexDirection:'column',gap:22 }}>
               {POSTS.map(p => (
-                <div key={p.title} style={{ background:'white',borderRadius:14,overflow:'hidden',border:'1px solid var(--border)',display:'grid',gridTemplateColumns:'180px 1fr',transition:'all 0.3s' }} className="blog-row">
+                <Link key={p.slug} href={`/blog/${p.slug}`} style={{ background:'white',borderRadius:14,overflow:'hidden',border:'1px solid var(--border)',display:'grid',gridTemplateColumns:'180px 1fr',transition:'all 0.3s',textDecoration:'none',color:'inherit' }} className="blog-row">
                   <div style={{ background:p.bg,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'3rem' }}>{p.emoji}</div>
                   <div style={{ padding:'22px 24px' }}>
                     <div style={{ display:'flex',gap:10,alignItems:'center',fontSize:'0.75rem',color:'var(--text-faint)',marginBottom:8 }}>
@@ -58,7 +56,7 @@ export default function BlogPage() {
                     <div style={{ fontSize:'0.82rem',color:'var(--text-muted)',lineHeight:1.6,marginBottom:14 }}>{p.excerpt}</div>
                     <span style={{ color:'var(--saffron)',fontSize:'0.82rem',fontWeight:600 }}>Read More →</span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

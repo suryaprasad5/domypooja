@@ -96,6 +96,12 @@ export const Q = {
     en: 'For the large-hearted, the whole world is family.',
     source: 'Maha Upanishad',
   },
+  ganapati: {
+    sa: 'त्वमेव प्रत्यक्षं तत्त्वमसि ।',
+    roman: 'Tvam eva pratyaksham tattvam asi',
+    en: 'You alone are the visible reality.',
+    source: 'Ganapati Atharvashirsha (Ganapati Upanishad)',
+  },
   yasya: {
     sa: 'यस्य देवे परा भक्तिर्यथा देवे तथा गुरौ ।',
     roman: 'Yasya deve para bhaktir yatha deve tatha gurau',

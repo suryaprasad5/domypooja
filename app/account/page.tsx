@@ -12,12 +12,13 @@ import LogoutButton from '@/components/account/LogoutButton'
 import AddToCartButton from '@/components/cart/AddToCartButton'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
+import { Sa, SaInline, SaName } from '@/components/shared/Sa'
 
 export const metadata = { title: 'My Account — DoMyPooja' }
 export const dynamic = 'force-dynamic'
 
 const card = { background: 'white', border: '1px solid var(--border)', borderRadius: 18, padding: 22 } as const
-const h2 = { fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 14 } as const
+const h2 = { fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 2 } as const
 
 export default async function AccountPage() {
   const user = await getCurrentUser()
@@ -47,7 +48,7 @@ export default async function AccountPage() {
       <section style={{ padding: '104px 6% 36px', background: 'linear-gradient(160deg,#1C1009 0%,#2D1506 60%,#0D5C55 100%)', color: 'white' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
           <div>
-            <div style={{ fontSize: '0.72rem', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#FDE68A', fontWeight: 700, marginBottom: 6 }}>✦ My Account ✦</div>
+            <div style={{ fontSize: '0.72rem', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#FDE68A', fontWeight: 700, marginBottom: 6 }}>✦ My Account <SaInline t={"My Account"} /> ✦</div>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem,4vw,2.6rem)', fontWeight: 700 }}>Namaste, {user.fullName.split(' ')[0]} 🙏</h1>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem', marginTop: 4 }}>{user.email}</p>
             <div style={{ marginTop: 12 }}><SanskritQuote quote={Q.anando} variant="dark" align="left" compact /></div>
@@ -80,6 +81,7 @@ export default async function AccountPage() {
             {/* MAIN */}
             <div>
               <h2 style={h2}>Current &amp; upcoming orders</h2>
+<Sa t={"Current & upcoming orders"} tone="light" size="md" mb={14} />
               <div style={{ display: 'grid', gap: 16, marginBottom: 36 }}>
                 {current.length === 0 ? (
                   <div style={{ ...card, textAlign: 'center', padding: '34px 20px' }}>
@@ -94,6 +96,7 @@ export default async function AccountPage() {
               </div>
 
               <h2 style={h2}>Previous orders</h2>
+<Sa t={"Previous orders"} tone="light" size="md" mb={14} />
               <div style={{ display: 'grid', gap: 16, marginBottom: 36 }}>
                 {previous.length === 0 ? (
                   <div style={{ ...card, color: 'var(--text-faint)', fontSize: '0.88rem' }}>Your completed and cancelled orders will appear here.</div>
@@ -105,11 +108,13 @@ export default async function AccountPage() {
               {suggestions.length > 0 && (
                 <>
                   <h2 style={h2}>Suggested for you</h2>
+<Sa t={"Suggested for you"} tone="light" size="md" mb={14} />
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(210px,1fr))', gap: 14 }}>
                     {suggestions.map(s => (
                       <div key={s.id} style={{ ...card, padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
                         <div style={{ fontSize: '1.8rem' }}>{s.emoji}</div>
                         <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-dark)', lineHeight: 1.25 }}>{s.name}</div>
+                        <SaName id={s.id} size="xs" mb={2} />
                         <div style={{ fontSize: '0.76rem', color: 'var(--saffron-deep)' }}>{s.price}</div>
                         <div style={{ display: 'flex', gap: 6, marginTop: 'auto' }}>
                           <Link href={`/puja/${s.id}`} style={{ flex: 1, textAlign: 'center', padding: '6px 8px', borderRadius: 8, border: '1.5px solid var(--border)', color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 600, textDecoration: 'none' }}>Details</Link>

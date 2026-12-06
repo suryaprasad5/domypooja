@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Sa, SaInline } from '@/components/shared/Sa'
 const EVENTS = [
   { day:'27', mon:'Mar 2026', name:'Ram Navami',       sub:'Friday · Pan-India',  desc:'Book a special Ram Navami puja for your home or community.', grad:'linear-gradient(135deg,var(--saffron),var(--saffron-deep,#C2540A))' },
   { day:'02', mon:'Apr 2026', name:'Hanuman Jayanti',  sub:'Thursday · Pan-India', desc:'A powerful day to perform Hanuman Puja and Sundarkand Path.', grad:'linear-gradient(135deg,#0F766E,#0D5C55)' },
@@ -11,8 +12,9 @@ export default function Events() {
   return (
     <section style={{ background:'white', padding:'100px 8%' }}>
       <div style={{ textAlign:'center', marginBottom:64 }}>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Sacred Calendar ✦</div>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Sacred Calendar <SaInline t={"Sacred Calendar"} /> ✦</div>
         <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)' }}>Upcoming Festivals & Events</h2>
+<Sa t={"Upcoming Festivals & Events"} tone="light" size="md" mb={4} />
         <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'20px auto' }} />
         <p style={{ fontSize:'1.05rem',color:'var(--text-muted)',maxWidth:540,margin:'0 auto' }}>Book early for auspicious Hindu festivals. Our Purohits/Pandits are available for all major and minor celebrations.</p>
       </div>

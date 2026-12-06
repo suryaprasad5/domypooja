@@ -3,9 +3,10 @@ import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { waLink, MOTTO } from '@/lib/config'
+import Brand from '@/components/shared/Brand'
 
 const links = [
-  { href: '/', label: 'Home', sa: 'गृहम्' },
+  { href: '/', label: 'Home', sa: 'मुख्यपृष्ठम्' },
   { href: '/puja-services', label: 'Pooja Services', sa: 'पूजासेवाः' },
   { href: '/epuja', label: 'E-Pooja', sa: 'अन्तर्जालपूजा' },
   { href: '/about', label: 'About Us', sa: 'परिचयः' },
@@ -64,12 +65,12 @@ export default function Navbar() {
       <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }}>
         <div style={{ width: 42, height: 42, borderRadius: 12, background: 'linear-gradient(135deg, var(--saffron) 0%, var(--saffron-deep) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem', boxShadow: '0 4px 14px rgba(249,115,22,0.35)' }}>🕉</div>
         <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.55rem', fontWeight: 700, color: 'var(--charcoal)' }}>Do<span style={{ color: 'var(--saffron)' }}>My</span>Pooja</span>
-          <span lang="sa" title={`${MOTTO.roman} — ${MOTTO.en}`} style={{ fontFamily: 'var(--font-devan)', fontSize: '0.66rem', color: 'var(--saffron-deep)', marginTop: 3, whiteSpace: 'nowrap' }}>{MOTTO.sa}</span>
+          <span style={{ fontSize: '1.55rem', lineHeight: 1 }}><Brand /></span>
+          <span lang="sa" title={`${MOTTO.roman} — ${MOTTO.en}`} style={{ fontFamily: 'var(--font-devan)', fontSize: '0.86rem', color: 'var(--saffron-deep)', marginTop: 3, whiteSpace: 'nowrap' }}>{MOTTO.sa}</span>
         </span>
       </Link>
 
-      <ul className="nav-links-desktop" style={{ display: 'flex', alignItems: 'center', gap: 2, marginLeft: 'auto', listStyle: 'none' }}>
+      <ul className="nav-links-desktop">
         {links.map(l => (
           <li key={l.href}>
             <Link href={l.href} aria-label={l.label} className={`nav-link${pathname === l.href ? ' active' : ''}`}>
@@ -129,16 +130,18 @@ export default function Navbar() {
       )}
 
       <style>{`
-        .nav-link { padding: 7px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 500; white-space: nowrap; text-decoration: none; color: var(--text-body); transition: background .2s, color .2s, box-shadow .2s; display: inline-block; }
+        .nav-links-desktop { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); flex: 1 1 auto; max-width: 780px; margin: 0 auto; list-style: none; }
+        .nav-links-desktop li { display: flex; justify-content: center; }
+        .nav-link { padding: 7px 10px; border-radius: 999px; font-size: clamp(0.8rem, 0.95vw, 0.88rem); font-weight: 500; white-space: nowrap; text-decoration: none; color: var(--text-body); transition: background .2s, color .2s, box-shadow .2s; display: inline-block; }
         .nav-link.active { color: var(--saffron-deep); background: var(--saffron-glow); }
         .nav-link:hover, .nav-link:focus-visible { color: var(--saffron-deep); background: var(--saffron-glow); box-shadow: inset 0 0 0 1px var(--border-warm); outline: none; }
         .nav-label { display: inline-grid; text-align: center; }
         .nav-label > span { grid-area: 1 / 1; transition: opacity .2s ease, transform .2s ease; }
-        .nav-label .sa { opacity: 0; transform: translateY(5px); font-family: var(--font-devan); font-size: 0.98rem; font-weight: 600; line-height: 1.2; }
+        .nav-label .sa { opacity: 0; transform: translateY(5px); font-family: var(--font-devan); font-size: clamp(0.84rem, 1vw, 0.98rem); font-weight: 600; line-height: 1.2; }
         .nav-link:hover .en, .nav-link:focus-visible .en { opacity: 0; transform: translateY(-5px); }
         .nav-link:hover .sa, .nav-link:focus-visible .sa { opacity: 1; transform: none; }
         @media (max-width: 1180px) { .nav-wa-btn .wa-label { display: none; } .nav-wa-btn { padding: 8px 11px !important; } }
-        @media (max-width: 960px) {
+        @media (max-width: 1180px) {
           .nav-links-desktop { display: none !important; }
           .nav-hamburger { display: flex !important; }
         }

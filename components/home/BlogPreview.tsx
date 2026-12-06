@@ -1,21 +1,20 @@
 import Link from 'next/link'
-const POSTS = [
-  { emoji:'🏠', bg:'linear-gradient(135deg,#FEF3C7,#FED7AA)', cat:'Ceremony Guide', date:'Mar 15, 2026', title:'Griha Pravesh Puja: A Complete Guide to Your Housewarming Ceremony', excerpt:'Everything you need to know about the ritual, its significance, the right muhurat, and how to prepare your home for this sacred ceremony.' },
-  { emoji:'🌺', bg:'linear-gradient(135deg,#CCFBF1,rgba(15,118,110,0.15))', cat:'Festival', date:'Mar 10, 2026', title:'Significance of Satyanarayan Puja: Why Every Hindu Home Should Perform It', excerpt:'Satyanarayan Puja is one of the most beloved home ceremonies in India. Learn about its story, benefits and how to arrange it seamlessly.' },
-  { emoji:'🔥', bg:'linear-gradient(135deg,#FEF3C7,rgba(180,83,9,0.12))', cat:'Homa Guide', date:'Mar 5, 2026', title:'Homa vs Puja: Understanding the Difference and When to Choose Each', excerpt:'Many devotees confuse a Homa with a regular Puja. This guide explains the distinction and helps you choose the right ceremony.' },
-]
+import { Sa, SaInline } from '@/components/shared/Sa'
+import { POSTS as BLOG } from '@/data/blog'
+const POSTS = BLOG.slice(0, 3).map(p => ({ slug: p.slug, emoji: p.emoji, bg: p.bg, cat: p.category, date: p.date, title: p.title, excerpt: p.excerpt }))
 export default function BlogPreview() {
   return (
     <section style={{ background:'white', padding:'100px 8%' }}>
       <div style={{ textAlign:'center',marginBottom:64 }}>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Learn & Explore ✦</div>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Learn & Explore <SaInline t={"Learn & Explore"} /> ✦</div>
         <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)' }}>From Our Blog</h2>
+<Sa t={"From Our Blog"} tone="light" size="md" mb={4} />
         <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'20px auto' }} />
         <p style={{ fontSize:'1.05rem',color:'var(--text-muted)',maxWidth:540,margin:'0 auto' }}>Discover the significance, rituals, and traditions behind Hindu ceremonies and festivals.</p>
       </div>
       <div style={{ display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:28 }} className="blog-grid">
         {POSTS.map(p => (
-          <Link key={p.title} href="/blog" style={{ textDecoration:'none',background:'white',borderRadius:18,overflow:'hidden',border:'1px solid var(--border)',transition:'all 0.3s',display:'block' }} className="blog-card">
+          <Link key={p.slug} href={`/blog/${p.slug}`} style={{ textDecoration:'none',background:'white',borderRadius:18,overflow:'hidden',border:'1px solid var(--border)',transition:'all 0.3s',display:'block' }} className="blog-card">
             <div style={{ height:200,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'4rem',background:p.bg }}>{p.emoji}</div>
             <div style={{ padding:22 }}>
               <div style={{ display:'flex',gap:10,alignItems:'center',fontSize:'0.75rem',color:'var(--text-faint)',marginBottom:10 }}>

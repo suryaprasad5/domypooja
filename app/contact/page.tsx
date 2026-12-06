@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
+import { Sa, SaInline } from '@/components/shared/Sa'
 
 const FAQS = [
   { q:'How quickly can I book a Purohit/Pandit?', a:'For most cities, we can arrange a Purohit/Pandit within 24–48 hours. For popular dates and major festivals, we recommend booking 7–10 days in advance.' },
@@ -38,8 +39,9 @@ export default function ContactPage() {
         <div style={{ position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',pointerEvents:'none' }}>
           <span style={{ fontFamily:'var(--font-devan)',fontSize:'50vw',color:'rgba(255,255,255,0.025)',lineHeight:1 }}>ॐ</span>
         </div>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ We&apos;re Here to Help ✦</div>
-        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom:16 }}>Contact DoMyPooja</h1>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ We&apos;re Here to Help <SaInline t={"We're Here to Help"} /> ✦</div>
+        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom: 2 }}>Contact DoMyPooja</h1>
+<Sa t={"Contact DoMyPooja"} tone="dark" size="lg" mb={16} />
         <p style={{ fontSize:'1.05rem',color:'rgba(255,255,255,0.65)',maxWidth:540,margin:'0 auto 28px' }}>Have a question? Need help choosing a puja? Want to register as a Purohit/Pandit? We&apos;re available 7 days a week.</p>
         <div style={{ margin:'0 auto 24px' }}><SanskritQuote quote={Q.saha} variant="dark" /></div>
         <div style={{ display:'flex',alignItems:'center',gap:8,justifyContent:'center',fontSize:'0.8rem',color:'rgba(255,255,255,0.5)' }}>
@@ -52,8 +54,9 @@ export default function ContactPage() {
 
           {/* Form */}
           <div>
-            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Send a Message ✦</div>
-            <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)',marginBottom:8 }}>Get in Touch</h2>
+            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Send a Message <SaInline t={"Send a Message"} /> ✦</div>
+            <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)',marginBottom: 2 }}>Get in Touch</h2>
+<Sa t={"Get in Touch"} tone="light" size="md" mb={8} />
             <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'0 0 24px' }} />
             <p style={{ fontSize:'0.9rem',color:'var(--text-muted)',marginBottom:32,lineHeight:1.7 }}>Fill in the form below and our team will get back to you within 2 hours during business hours (8 AM – 8 PM, Mon–Sun).</p>
 
@@ -102,8 +105,9 @@ export default function ContactPage() {
 
           {/* Info + FAQ */}
           <div>
-            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Contact Information ✦</div>
-            <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)',marginBottom:8 }}>Reach Us Directly</h2>
+            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Contact Information <SaInline t={"Contact Information"} /> ✦</div>
+            <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)',marginBottom: 2 }}>Reach Us Directly</h2>
+<Sa t={"Reach Us Directly"} tone="light" size="md" mb={8} />
             <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'0 0 32px' }} />
 
             <div style={{ display:'flex',flexDirection:'column',gap:16,marginBottom:40 }}>
@@ -126,7 +130,7 @@ export default function ContactPage() {
             </div>
 
             {/* FAQ */}
-            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:16 }}>✦ FAQs ✦</div>
+            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:16 }}>✦ FAQs <SaInline t={"FAQs"} /> ✦</div>
             <div style={{ display:'flex',flexDirection:'column',gap:10 }}>
               {FAQS.map((f,i) => (
                 <div key={f.q} style={{ border:'1px solid var(--border)',borderRadius:12,overflow:'hidden' }}>

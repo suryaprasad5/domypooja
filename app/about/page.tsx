@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
+import { Sa, SaInline } from '@/components/shared/Sa'
 
 const VALUES = [
   { icon:'🕉️', name:'Authenticity',          desc:'Every ceremony is conducted exactly as per regional customs and scriptures — no shortcuts.' },
@@ -31,8 +32,9 @@ export default function AboutPage() {
         <div style={{ position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',pointerEvents:'none' }}>
           <span style={{ fontFamily:'var(--font-devan)',fontSize:'50vw',color:'rgba(255,255,255,0.025)',lineHeight:1 }}>ॐ</span>
         </div>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ Our Story ✦</div>
-        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom:16 }}>About DoMyPooja</h1>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ Our Story <SaInline t={"Our Story"} /> ✦</div>
+        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom: 2 }}>About DoMyPooja</h1>
+<Sa t={"About DoMyPooja"} tone="dark" size="lg" mb={16} />
         <p style={{ fontSize:'1.05rem',color:'rgba(255,255,255,0.65)',maxWidth:540,margin:'0 auto 28px' }}>Born from a simple belief — that every Hindu deserves access to authentic, hassle-free sacred ceremonies — no matter where they are.</p>
         <div style={{ margin:'0 auto 24px' }}><SanskritQuote quote={Q.satyameva} variant="dark" /></div>
         <div style={{ display:'flex',alignItems:'center',gap:8,justifyContent:'center',fontSize:'0.8rem',color:'rgba(255,255,255,0.5)' }}>
@@ -43,8 +45,9 @@ export default function AboutPage() {
       <section style={{ background:'white',padding:'100px 8%' }}>
         <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:70,alignItems:'center' }} className="about-grid">
           <div>
-            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Our Mission ✦</div>
-            <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)',marginBottom:8 }}>Making Sacred Rituals <em style={{fontStyle:'italic',color:'var(--saffron)'}}>Accessible to All</em></h2>
+            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Our Mission <SaInline t={"Our Mission"} /> ✦</div>
+            <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)',marginBottom: 2 }}>Making Sacred Rituals <em style={{fontStyle:'italic',color:'var(--saffron)'}}>Accessible to All</em></h2>
+<Sa t={"Making Sacred Rituals Accessible to All"} tone="light" size="md" mb={8} />
             <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'0 0 24px' }} />
             <p style={{ fontSize:'1rem',color:'var(--text-body)',lineHeight:1.8,marginBottom:20 }}>DoMyPooja was founded to make authentic Hindu Vedic ceremonies accessible to every devotee — regardless of where they live, what language they speak, or how much time they have.</p>
             <p style={{ fontSize:'1rem',color:'var(--text-body)',lineHeight:1.8,marginBottom:36 }}>Today we serve Bengaluru cities with Verified verified Purohits/Pandits speaking Kannada, Telugu, Hindi & English, having facilitated more than 85,000 sacred ceremonies.</p>
@@ -78,8 +81,9 @@ export default function AboutPage() {
 
       <section style={{ background:'white',padding:'100px 8%' }}>
         <div style={{ textAlign:'center',marginBottom:64 }}>
-          <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ What We Stand For ✦</div>
+          <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ What We Stand For <SaInline t={"What We Stand For"} /> ✦</div>
           <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)' }}>Our Core Values</h2>
+<Sa t={"Our Core Values"} tone="light" size="md" mb={4} />
           <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'20px auto' }} />
         </div>
         <div style={{ display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24 }} className="val-g">
@@ -97,8 +101,9 @@ export default function AboutPage() {
       <section style={{ background:'var(--ivory-warm)',padding:'100px 8%' }}>
         <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:80 }} className="tl-g">
           <div>
-            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Our Journey ✦</div>
-            <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)',marginBottom:8 }}>The DoMyPooja Story</h2>
+            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Our Journey <SaInline t={"Our Journey"} /> ✦</div>
+            <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)',marginBottom: 2 }}>The DoMyPooja Story</h2>
+<Sa t={"The DoMyPooja Story"} tone="light" size="md" mb={8} />
             <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'0 0 40px' }} />
             <div style={{ position:'relative',paddingLeft:40 }}>
               <div style={{ position:'absolute',left:0,top:0,bottom:0,width:2,background:'linear-gradient(to bottom,var(--saffron),#0F766E)' }} />
@@ -113,7 +118,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div style={{ display:'grid',gridTemplateColumns:'1fr',gap:16,alignContent:'start' }}>
-            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:6 }}>✦ Team ✦</div>
+            <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:6 }}>✦ Team <SaInline t={"Team"} /> ✦</div>
             {TEAM.map(t => (
               <div key={t.name} style={{ background:'white',border:'1px solid var(--border)',borderRadius:14,padding:20,display:'flex',gap:16,alignItems:'flex-start' }}>
                 <div style={{ width:52,height:52,borderRadius:'50%',background:t.g,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'var(--font-display)',fontSize:'1.4rem',fontWeight:700,color:'white',flexShrink:0 }}>{t.i}</div>
@@ -130,7 +135,8 @@ export default function AboutPage() {
       </section>
 
       <section style={{ background:'linear-gradient(135deg,#1C1009 0%,#2C1505 55%,#0D5C55 100%)',padding:'80px 8%',textAlign:'center' }}>
-        <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'white',marginBottom:14 }}>Trusted by 85,000+ Indian Families</h2>
+        <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'white',marginBottom: 2 }}>Trusted by 85,000+ Indian Families</h2>
+<Sa t={"Trusted by 85,000+ Indian Families"} tone="dark" size="md" mb={14} />
         <div style={{ display:'flex',gap:16,justifyContent:'center',flexWrap:'wrap',marginTop:40 }}>
           <Link href="/puja-services" style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'16px 38px',borderRadius:'999px',background:'white',color:'var(--saffron)',fontWeight:600,fontSize:'1rem',textDecoration:'none' }}>🙏 Book a Puja Now</Link>
           <Link href="/contact" style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'16px 38px',borderRadius:'999px',background:'rgba(255,255,255,0.15)',color:'white',border:'2px solid rgba(255,255,255,0.4)',fontWeight:600,fontSize:'1rem',textDecoration:'none' }}>📞 Get in Touch</Link>

@@ -5,6 +5,7 @@ import { SERVICES, CATEGORIES, SAMSKARAS, PujaCategory } from '@/data/services'
 import AddToCartButton from '@/components/cart/AddToCartButton'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
+import { Sa, SaCategory, SaInline, SaName } from '@/components/shared/Sa'
 
 const BADGE_COLORS: Record<string, string> = {
   popular:'#F97316', festival:'#F97316', homa:'#B45309',
@@ -54,8 +55,9 @@ export default function PujaServicesPage() {
         <div style={{ position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',pointerEvents:'none' }}>
           <span style={{ fontFamily:'var(--font-devan)',fontSize:'50vw',color:'rgba(255,255,255,0.025)',lineHeight:1 }}>ॐ</span>
         </div>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ Kannada Pooja Services · Bengaluru ✦</div>
-        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom:16 }}>118 Pooja & Ritual Services</h1>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ Kannada Pooja Services · Bengaluru <SaInline t={"Kannada Pooja Services · Bengaluru"} /> ✦</div>
+        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom: 2 }}>118 Pooja & Ritual Services</h1>
+<Sa t={"118 Pooja & Ritual Services"} tone="dark" size="lg" mb={16} />
         <p style={{ fontSize:'1.05rem',color:'rgba(255,255,255,0.65)',maxWidth:560,margin:'0 auto 16px' }}>
           Shodasha Samskaras · Homas & Shantis · General Poojas — performed by verified Purohits/Pandits across Bengaluru.
         </p>
@@ -189,6 +191,7 @@ export default function PujaServicesPage() {
                     </div>
                     <div>
                       <div style={{ fontFamily:'var(--font-display)',fontSize:'1.3rem',fontWeight:700,color:'var(--text-dark)' }}>{CATEGORIES[catKey as PujaCategory].label}</div>
+                      <SaCategory id={catKey} />
                       <div style={{ fontSize:'0.75rem',color:'var(--text-faint)' }}>{items.length} services · {CATEGORIES[catKey as PujaCategory].description}</div>
                     </div>
                   </div>
@@ -211,7 +214,8 @@ export default function PujaServicesPage() {
       </section>
 
       <section style={{ background:'linear-gradient(135deg,#1C1009 0%,#2C1505 55%,#0D5C55 100%)',padding:'70px 8%',textAlign:'center' }}>
-        <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',color:'white',marginBottom:12 }}>Need Help Choosing?</h2>
+        <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',color:'white',marginBottom: 2 }}>Need Help Choosing?</h2>
+<Sa t={"Need Help Choosing?"} tone="dark" size="md" mb={12} />
         <p style={{ color:'rgba(255,255,255,0.6)',maxWidth:520,margin:'0 auto 36px',lineHeight:1.7 }}>Not sure which pooja to book? Our team will guide you and provide a customised quote — including Saamagri and Alankara if needed.</p>
         <div style={{ display:'flex',gap:14,justifyContent:'center',flexWrap:'wrap' }}>
           <a href="https://wa.me/919742155777" target="_blank" rel="noreferrer" style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'16px 38px',borderRadius:'999px',background:'white',color:'var(--saffron)',fontWeight:600,fontSize:'1rem',textDecoration:'none' }}>💬 WhatsApp Us</a>
@@ -242,7 +246,8 @@ function ServiceGrid({ items, badgeColors, badgeLabels }: {
             )}
           </div>
           <div style={{ padding:'12px 13px 14px',flex:1,display:'flex',flexDirection:'column' }}>
-            <div style={{ fontFamily:'var(--font-display)',fontSize:'0.88rem',fontWeight:600,color:'var(--text-dark)',lineHeight:1.3,marginBottom:6 }}>{s.name}</div>
+            <div style={{ fontFamily:'var(--font-display)',fontSize:'0.88rem',fontWeight:600,color:'var(--text-dark)',lineHeight:1.3,marginBottom:2 }}>{s.name}</div>
+            <SaName id={s.id} size="xs" mb={6} />
             <div style={{ fontSize:'0.7rem',color:'var(--text-faint)',marginTop:'auto',marginBottom:10,lineHeight:1.4 }}>
               {s.price.startsWith('₹')
                 ? <><span style={{ color:'var(--text-faint)' }}>Range: </span><strong style={{ color:'var(--saffron)',fontSize:'0.82rem' }}>{s.price}</strong></>

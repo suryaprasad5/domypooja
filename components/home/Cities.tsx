@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { Sa } from '@/components/shared/Sa'
+import { SaInline } from '@/components/shared/Sa'
 const CITIES = [
   { emoji:'🌆', name:'Bengaluru',  langs:'Kannada · Telugu · Hindi · English', available: true },
   { emoji:'🌃', name:'Mumbai',     langs:'Coming Soon', available: false },
@@ -13,8 +15,9 @@ export default function Cities() {
   return (
     <section style={{ background:'white', padding:'100px 8%' }}>
       <div style={{ textAlign:'center', marginBottom:64 }}>
-        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Pan-India Presence ✦</div>
+        <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'var(--saffron)',marginBottom:14 }}>✦ Service Area <SaInline t={"Service Area"} /> ✦</div>
         <h2 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(1.9rem,3.5vw,3rem)',fontWeight:700,color:'var(--text-dark)' }}>Serving Bengaluru & Surroundings</h2>
+<Sa t={"Serving Bengaluru & Surroundings"} tone="light" size="md" mb={4} />
         <div style={{ width:60,height:3,background:'linear-gradient(90deg,var(--saffron),#F59E0B)',borderRadius:2,margin:'20px auto' }} />
         <p style={{ fontSize:'1.05rem',color:'var(--text-muted)',maxWidth:540,margin:'0 auto' }}>Currently serving Bengaluru in Kannada, Telugu, Hindi and English. Expanding to more cities soon.</p>
       </div>

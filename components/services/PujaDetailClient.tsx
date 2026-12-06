@@ -7,6 +7,7 @@ import PujaBookingCard from './PujaBookingCard'
 import AddToCartButton from '@/components/cart/AddToCartButton'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { CATEGORY_QUOTES } from '@/data/quotes'
+import { Sa, SaName } from '@/components/shared/Sa'
 
 const TABS = ['Overview', 'Packages', 'Procedure', 'Samagri', 'FAQs']
 
@@ -64,9 +65,10 @@ export default function PujaDetailClient({
             </div>
 
             {/* Title + Meta */}
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem,3vw,2.4rem)', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 14, lineHeight: 1.2 }}>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem,3vw,2.4rem)', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 2, lineHeight: 1.2 }}>
               {puja.name}
             </h1>
+            <SaName id={puja.id} size="lg" align="left" mb={14} />
             {CATEGORY_QUOTES[puja.category] && <div style={{ marginBottom: 22 }}><SanskritQuote quote={CATEGORY_QUOTES[puja.category]} align="left" compact /></div>}
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 28 }}>
@@ -117,14 +119,16 @@ export default function PujaDetailClient({
             {/* ─── TAB: OVERVIEW ─── */}
             {tab === 0 && (
               <div>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 12 }}>About This Puja</h2>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 2 }}>About This Puja</h2>
+<Sa t={"About This Puja"} tone="light" size="md" mb={12} />
                 <p style={{ fontSize: '0.92rem', color: 'var(--text-body)', lineHeight: 1.8, marginBottom: 22 }}>
                   {puja.description || `${puja.name} is a sacred Vedic ceremony performed with devotion and as per ancient scriptural injunctions. Our verified Purohits/Pandits ensure the ceremony is conducted exactly as per your community and regional traditions, with Saamagri (including Alankara/Decoration) arranged if you opt for it.`}
                 </p>
 
                 {detail?.keyInsights && (
                   <>
-                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 14 }}>Key Insights</h2>
+                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 2 }}>Key Insights</h2>
+<Sa t={"Key Insights"} tone="light" size="md" mb={14} />
                     <div style={{ background: 'var(--ivory-warm)', border: '1px solid var(--border-warm)', borderRadius: 14, padding: '18px 22px', marginBottom: 28 }}>
                       {detail.keyInsights.map((k, i) => (
                         <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: '0.88rem', color: 'var(--text-body)', lineHeight: 1.65, marginBottom: i < detail.keyInsights.length - 1 ? 12 : 0 }}>
@@ -138,7 +142,8 @@ export default function PujaDetailClient({
 
                 {detail?.benefits && (
                   <>
-                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 14 }}>Benefits & Significance</h2>
+                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 2 }}>Benefits & Significance</h2>
+<Sa t={"Benefits & Significance"} tone="light" size="md" mb={14} />
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 28 }}>
                       {detail.benefits.map((b, i) => (
                         <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: '0.88rem', color: 'var(--text-body)', lineHeight: 1.6, background: 'white', border: '1px solid var(--border)', borderRadius: 10, padding: '12px 16px' }}>
@@ -152,7 +157,8 @@ export default function PujaDetailClient({
 
                 {!detail && (
                   <>
-                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: 'var(--text-dark)', marginBottom: 12 }}>Benefits & Significance</h2>
+                    <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: 'var(--text-dark)', marginBottom: 2 }}>Benefits & Significance</h2>
+<Sa t={"Benefits & Significance"} tone="light" size="md" mb={12} />
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 28 }}>
                       {['Removes negative energies and purifies the space or occasion.', 'Invokes divine blessings for protection, prosperity and wellbeing.', 'Performed on an auspicious muhurat for maximum spiritual benefit.', 'Conducted exactly as per your community and regional traditions.', 'Saamagri (including Alankara/Decoration) arranged if opted — exact pricing shared based on requirements.'].map((b, i) => (
                         <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: '0.88rem', color: 'var(--text-body)', lineHeight: 1.6 }}>
@@ -180,7 +186,8 @@ export default function PujaDetailClient({
             {/* ─── TAB: PACKAGES ─── */}
             {tab === 1 && detail?.packages && (
               <div>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 8 }}>Puja Packages</h2>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 2 }}>Puja Packages</h2>
+<Sa t={"Puja Packages"} tone="light" size="md" mb={8} />
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: 28 }}>
                   All packages include a verified Purohit/Pandit, complete puja samagri delivered to your home, and end-to-end support. Choose based on the scale and depth of ceremony you need.
                 </p>
@@ -238,7 +245,8 @@ export default function PujaDetailClient({
             {/* ─── TAB: PROCEDURE ─── */}
             {tab === 2 && detail?.procedure && (
               <div>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 14 }}>Ceremony Procedure</h2>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 2 }}>Ceremony Procedure</h2>
+<Sa t={"Ceremony Procedure"} tone="light" size="md" mb={14} />
                 <div style={{ background: 'var(--ivory-warm)', border: '1px solid var(--border-warm)', borderRadius: 14, padding: '20px 24px', marginBottom: 28 }}>
                   <p style={{ fontSize: '0.9rem', color: 'var(--text-body)', lineHeight: 1.85 }}>{detail.procedure}</p>
                 </div>
@@ -251,7 +259,8 @@ export default function PujaDetailClient({
             {/* ─── TAB: SAMAGRI ─── */}
             {tab === 3 && detail && (
               <div>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 8 }}>Puja Samagri List</h2>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 2 }}>Puja Samagri List</h2>
+<Sa t={"Puja Samagri List"} tone="light" size="md" mb={8} />
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: 24 }}>
                   We handle sourcing and delivery of all ritual materials. Items marked &quot;by you&quot; are things you typically have at home.
                 </p>
@@ -297,7 +306,8 @@ export default function PujaDetailClient({
             {/* ─── TAB: FAQs ─── */}
             {tab === 4 && (
               <div>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 20 }}>Frequently Asked Questions</h2>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-dark)', marginBottom: 2 }}>Frequently Asked Questions</h2>
+<Sa t={"Frequently Asked Questions"} tone="light" size="md" mb={20} />
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {[
                     ...(detail?.faq || []),
@@ -330,7 +340,8 @@ export default function PujaDetailClient({
       {/* Related Services */}
       {related.length > 0 && (
         <section style={{ background: 'var(--ivory-warm)', padding: '60px 8% 80px' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center', marginBottom: 40 }}>Related Services</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center', marginBottom: 2 }}>Related Services</h2>
+<Sa t={"Related Services"} tone="light" size="md" mb={40} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 18 }}>
             {related.map(r => (
               <Link key={r.id} href={`/puja/${r.id}`}
@@ -338,7 +349,8 @@ export default function PujaDetailClient({
                 className="rel-card">
                 <div style={{ height: 110, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.8rem', background: 'linear-gradient(135deg,#FEF3C7,#FED7AA)' }}>{r.emoji}</div>
                 <div style={{ padding: '13px 15px' }}>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: 8 }}>{r.name}</div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-dark)', marginBottom: 2 }}>{r.name}</div>
+                  <SaName id={r.id} size="xs" mb={8} />
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ fontSize: '0.74rem', color: 'var(--text-faint)' }}>From <strong style={{ color: 'var(--saffron)' }}>{r.price.split('–')[0].trim()}</strong></div>
                     <span style={{ fontSize: '0.72rem', color: 'var(--saffron)', fontWeight: 600 }}>Details →</span>

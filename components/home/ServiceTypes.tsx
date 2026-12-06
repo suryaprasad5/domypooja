@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Sa, SaInline } from '@/components/shared/Sa'
 
 const SVCS = [
   {
@@ -39,8 +40,9 @@ export default function ServiceTypes() {
   return (
     <section style={{ background: 'white', padding: '40px 8% 100px' }}>
       <div style={{ textAlign: 'center', marginBottom: 56 }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--saffron)', marginBottom: 14 }}>✦ Our Offerings ✦</div>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--saffron)', marginBottom: 14 }}>✦ Our Offerings <SaInline t={"Our Offerings"} /> ✦</div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.9rem,3.5vw,3rem)', fontWeight: 700, color: 'var(--text-dark)' }}>Explore What We Offer</h2>
+<Sa t={"Explore What We Offer"} tone="light" size="md" mb={4} />
         <div style={{ width: 60, height: 3, background: 'linear-gradient(90deg,var(--saffron),#F59E0B)', borderRadius: 2, margin: '16px auto 20px' }} />
         <p style={{ fontSize: '1rem', color: 'var(--text-muted)', maxWidth: 560, margin: '0 auto' }}>
           From the 16 sacred Samskaras that mark every milestone of life, to powerful Homas and everyday Poojas — we cover every spiritual need of your family.
@@ -57,7 +59,8 @@ export default function ServiceTypes() {
             <div style={{ width: 70, height: 70, borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 16px', background: s.color }}>
               {s.icon}
             </div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 8, lineHeight: 1.25 }}>{s.name}</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 2, lineHeight: 1.25 }}>{s.name}</div>
+            <Sa t={s.name} size="sm" mb={8} />
             <div style={{ fontSize: '0.78rem', color: 'var(--text-faint)', lineHeight: 1.5 }}>{s.sub}</div>
           </Link>
         ))}
