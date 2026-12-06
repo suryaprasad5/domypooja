@@ -21,10 +21,10 @@ const TIMELINE = [
   */
 ]
 const TEAM = [
-  { i:'A', name:'Sri. Surya Prasad C A',          role:'CEO & Co-Founder',         bio:' 18 years in tech. Passionate about preserving Indian cultural traditions.', g:'linear-gradient(135deg,var(--saffron),#C2540A)' },
-  { i:'P', name:'Shrimati. Rupalakshmi R',    role:'CFO & Co-Founder',         bio:'Former McKinsey consultant. Built our Purohit/Pandit verification process and city expansion playbook.', g:'linear-gradient(135deg,#0F766E,#0D5C55)' },
-  { i:'R', name:'Veda Brahma Sri. Sriharsha Sharma',           role:'Head of Purohit/Pandit Relations',  bio:'Veda scholar with deep roots in the Purohit/Pandit community across South India.', g:'linear-gradient(135deg,#B45309,#92400E)' },
-  { i:'S', name:'Veda Brahma Sri. Gurudatta Sharma',        role:'COO & Head of Customer Experience',bio:'10+ years in customer success. Champion of our zero-stress ceremony philosophy.', g:'linear-gradient(135deg,#7C3AED,#4C1D95)' },
+  { i:'S', name:'Sri. Surya Prasad C A',          role:'CEO & Co-Founder',         bio:' 18 years in tech. Passionate about preserving Indian cultural traditions. Man behind the idea and who built this website', g:'linear-gradient(135deg,var(--saffron),#C2540A)' },
+  { i:'R', name:'Shrimati. Rupalakshmi R',    role:'CFO & Co-Founder',         bio:'A passionate young woman entrepreneu with strong hold on finances .', g:'linear-gradient(135deg,#0F766E,#0D5C55)' },
+  { i:'S', name:'Veda Brahma Sri. Sriharsha Sharma',           role:'Head of Purohit/Pandit Relations',  bio:'Veda scholar with deep roots in the Purohit/Pandit community across South India.', g:'linear-gradient(135deg,#B45309,#92400E)' },
+  { i:'G', name:'Veda Brahma Sri. Gurudatta Sharma',        role:'COO & Head of Customer Experience',bio:'10+ years in customer success. Champion of our zero-stress ceremony philosophy.', g:'linear-gradient(135deg,#7C3AED,#4C1D95)' },
 ]
 
 export default function AboutPage() {
