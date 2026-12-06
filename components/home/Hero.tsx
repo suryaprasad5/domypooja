@@ -118,7 +118,7 @@ function FreeMuhurtamBadge() {
       width:'fit-content', lineHeight:1.4,
     }}>
       <span style={{ fontSize:'1.1rem' }}>🎁</span>
-      <span><strong>First-time users</strong> get Muhurtam (Auspicious Day) selection — <strong>FREE!</strong></span>
+      <span><strong>Users</strong> get Muhurtam (Auspicious Day) selection — <strong>FREE!</strong></span>
     </div>
   )
 }

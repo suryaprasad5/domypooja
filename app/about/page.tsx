@@ -14,15 +14,17 @@ const VALUES = [
 const TIMELINE = [
   { year:'2019', title:'The Problem is Identified',    desc:'Our founders struggle to arrange a Griha Pravesh puja — sparking the idea for DoMyPooja.' },
   { year:'2020', title:'DoMyPooja is Founded',         desc:'We launch in Bangalore with 50 verified Purohits/Pandits. Our first 100 bookings teach us what devotees truly need.', teal:true },
+  /*
   { year:'2021', title:'E-Puja Launched During COVID', desc:'When lockdowns prevented in-person ceremonies, we pioneered live-streamed E-Puja via video call.' },
   { year:'2022–23', title:'Bengaluru-based Expansion',       desc:'We expand to 15 cities, onboard 800+ Purohits/Pandits, and cross 25,000 ceremonies.', teal:true },
   { year:'2024–26', title:'Scaling to Bengaluru Cities',     desc:'Today we serve Bengaluru cities with Verified Purohits/Pandits and 118+ services — 85,000+ ceremonies performed.' },
+  */
 ]
 const TEAM = [
-  { i:'A', name:'Arjun Sharma',          role:'CEO & Co-Founder',         bio:'IIT Bombay alumnus with 12 years in tech. Passionate about preserving Indian cultural traditions.', g:'linear-gradient(135deg,var(--saffron),#C2540A)' },
-  { i:'P', name:'Priya Krishnaswamy',    role:'COO & Co-Founder',         bio:'Former McKinsey consultant. Built our Purohit/Pandit verification process and city expansion playbook.', g:'linear-gradient(135deg,#0F766E,#0D5C55)' },
-  { i:'R', name:'Rajesh Iyer',           role:'Head of Purohit/Pandit Relations',  bio:'Sanskrit scholar with deep roots in the Purohit/Pandit community across South India.', g:'linear-gradient(135deg,#B45309,#92400E)' },
-  { i:'S', name:'Sunita Agarwal',        role:'Head of Customer Experience',bio:'10+ years in customer success. Champion of our zero-stress ceremony philosophy.', g:'linear-gradient(135deg,#7C3AED,#4C1D95)' },
+  { i:'A', name:'Sri. Surya Prasad C A',          role:'CEO & Co-Founder',         bio:' 18 years in tech. Passionate about preserving Indian cultural traditions.', g:'linear-gradient(135deg,var(--saffron),#C2540A)' },
+  { i:'P', name:'Shrimati. Rupalakshmi R',    role:'CFO & Co-Founder',         bio:'Former McKinsey consultant. Built our Purohit/Pandit verification process and city expansion playbook.', g:'linear-gradient(135deg,#0F766E,#0D5C55)' },
+  { i:'R', name:'Veda Brahma Sri. Sriharsha Sharma',           role:'Head of Purohit/Pandit Relations',  bio:'Veda scholar with deep roots in the Purohit/Pandit community across South India.', g:'linear-gradient(135deg,#B45309,#92400E)' },
+  { i:'S', name:'Veda Brahma Sri. Gurudatta Sharma',        role:'COO & Head of Customer Experience',bio:'10+ years in customer success. Champion of our zero-stress ceremony philosophy.', g:'linear-gradient(135deg,#7C3AED,#4C1D95)' },
 ]
 
 export default function AboutPage() {
