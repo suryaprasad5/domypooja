@@ -107,6 +107,18 @@ export const CATEGORY_SA: Record<string, string> = {
 
 /** Devanagari name for every service, keyed by service id */
 export const SERVICE_SA: Record<string, string> = {
+  'pumsavana': 'पुंसवनम्',
+  'ritu-shanti': 'ऋतुशान्तिः',
+  'pandakkal-pooja': 'पन्दक्कल्पूजा',
+  'ayyappa-pooja': 'अय्यप्पस्वामिपूजा',
+  'bhagavathi-seva': 'भगवतीसेवापूजा',
+  'krishna-janmashtami': 'कृष्णजन्माष्टमीपूजा',
+  'samaradhanai': 'समाराधना',
+  'srimad-bhagavatam': 'श्रीमद्भागवतपारायणम्',
+  'veda-parayanam': 'वेदपारायणम्',
+  'gayatri-homa': 'गायत्रीहोमः',
+  'hayagreeva-homa': 'हयग्रीवहोमः',
+  'homa-job': 'उद्योगवृद्धिहोमः',
   // Ceremonies
   'aksharabhyasa': 'अक्षराभ्यासः',
   'annaprasana': 'अन्नप्राशनम्',

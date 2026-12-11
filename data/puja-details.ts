@@ -1,13 +1,39 @@
 export interface PujaPackage {
+  /** Name shown to the customer and stored in the cart, e.g. "Silver" or "Gold (2 Days)". */
   name: string
-  price: string
-  duration: string
+  tier: 'Silver' | 'Gold' | 'Platinum' | null
   pandits: number
-  highlights: string[]
+  /** Short description, e.g. "2 Purohits + All Pooja Materials". */
+  label: string
+  summary: string[]
+  /** Ceremony steps for this package. */
+  procedure: string[]
 }
 
-export interface PujaDetail {
-  id?: string
+export interface PujaSection { heading: string; paras: string[]; items: string[] }
+
+export interface PujaContent {
+  about: string[]
+  sections: PujaSection[]
+  insights: string[]
+  benefits: string[]
+  samagriByUs: string[]
+  samagriByYou: string[]
+  /** Included with every package (e.g. Dakshina, Flowers & Fruits). */
+  inclusions: string[]
+  notes: string[]
+  packages: PujaPackage[]
+}
+
+export interface PujaDetail extends PujaContent {
+  /** Free-text procedure, used only when no per-package procedure exists. */
+  procedure?: string
+  duration?: string
+  bestTime?: string
+  faq?: { q: string; a: string }[]
+}
+
+interface LegacyDetail {
   procedure: string
   keyInsights: string[]
   benefits: string[]
@@ -15,11 +41,11 @@ export interface PujaDetail {
   samagriByYou: string[]
   duration: string
   bestTime?: string
-  packages: PujaPackage[]
   faq?: { q: string; a: string }[]
 }
 
-export const PUJA_DETAILS: Record<string, PujaDetail> = {
+// Earlier hand-written details. Used only where the content document has nothing for that field.
+const LEGACY: Record<string, LegacyDetail> = {
 
   'gruhapravesha': {
     duration: '4–8 hours (or 2 days as per Kannada paddati)',
@@ -41,11 +67,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Arshina (Turmeric)', 'Kumkum', 'Mango leaves', 'Tulasi', 'Darba', 'Kalasha', 'Vastra (Cloth)', 'Navadhanya', 'Beetle Leaves & Nuts', 'Homam Sticks & Samidha', 'Dravyas', 'Ghee', 'Flowers & Garlands', 'Camphor'],
     samagriByYou: ['Gas stove', 'New milk boiling vessel', 'Vessels, Trays & Plates', 'Oil Lamps (Diyas)', 'Mats', 'Bowls', 'Photos of deities', 'Coconuts', 'Prasadam items'],
-    packages: [
-      { name: 'Silver', price: '₹18,800', duration: '4–5 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Punyahavachanam', 'Vastu Pooja', 'Navagraha Homa', 'Milk Boiling Ceremony', 'Saamagri included'] },
-      { name: 'Gold', price: '₹38,000', duration: '6–7 hrs', pandits: 2, highlights: ['All Silver items', 'Ganapathi Homa', 'Lakshmi Kubera Homa', 'Vastu Rakshogana Homa', 'Vastu Bali', 'Satyanarayana Vrata'] },
-      { name: 'Platinum', price: '₹91,999', duration: '2 days', pandits: 3, highlights: ['All Gold items', '2-day ceremony per Kannada paddati', 'Navagraha Japa', 'Full Griha Shanti Homa', 'Brahmin Bhoj arrangements', 'Dedicated coordinator'] },
-    ],
     faq: [
       { q: 'Can it be done for a rented house?', a: 'Yes. We offer a separate Gruhapravesha for Rented House package with rituals adapted accordingly.' },
       { q: 'How far in advance should I book?', a: 'At least 7–10 days in advance to identify an auspicious Muhurta and arrange all Saamagri on time.' },
@@ -72,11 +93,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Kalasha', 'Panchapatra & Uddharani', 'Flowers & Garlands', 'Turmeric & Kumkum', 'Betel leaves & nuts', 'Banana', 'Coconut', 'Camphor & Agarbatti', 'Ghee', 'Rava/Sooji for Sheera', 'Satyanarayana idol/photo'],
     samagriByYou: ['Plates & Trays', 'Bowls', 'Mats', 'Gas stove for Sheera preparation', 'Milk & Sugar'],
-    packages: [
-      { name: 'Silver', price: '₹2,500', duration: '1.5–2 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Kalasha Pooja', 'Satyanarayana Vrata Katha (5 chapters)', 'Mangalarati', 'Prasad (Sheera) preparation', 'Saamagri included if opted'] },
-      { name: 'Gold', price: '₹8,500', duration: '2–3 hrs', pandits: 1, highlights: ['All Silver items', 'Navagraha Pooja', 'Lakshmi Pooja', 'Extended Archana', 'Vastra (cloth) offering'] },
-      { name: 'Platinum', price: '₹23,200', duration: '3+ hrs', pandits: 2, highlights: ['All Gold items', 'Punyahavachanam', 'Shodashopachar Puja', 'Brahmin Bhoj', 'Special Prasad distribution'] },
-    ],
     faq: [
       { q: 'Can Satyanarayana Pooja be done at any time of year?', a: 'Yes, though Poornima is most auspicious. It can be done for thanksgiving, housewarming, birthdays, or any special occasion.' },
       { q: 'Is the Prasad (Sheera) prepared by the Purohit?', a: 'The Purohit guides the Yajamana in preparing the Sheera. Ingredients are included in our Saamagri.' },
@@ -103,11 +119,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Ganesha idol/photo', 'Durva grass (21 blades)', 'Red flowers (Hibiscus/Jaaswand)', 'Modak ingredients', 'Turmeric & Kumkum', 'Sandalwood paste', 'Panchamrit', 'Ghee & Camphor', 'Betel leaves & nuts'],
     samagriByYou: ['Puja plates & lamps', 'Mats', 'Water in vessel'],
-    packages: [
-      { name: 'Silver', price: '₹4,500', duration: '1–1.5 hrs', pandits: 1, highlights: ['Ganapathi Avahana & Shodashopachara', 'Ganapathi Atharvashirsha Parayana', 'Aarti & Modak Prasad', 'Saamagri included if opted'] },
-      { name: 'Gold', price: '₹6,500', duration: '1.5–2 hrs', pandits: 1, highlights: ['All Silver items', '21 Durva Archana', 'Ganapathi Sahasranama', 'Extended Stotra chanting'] },
-      { name: 'Platinum', price: '₹8,500', duration: '2+ hrs', pandits: 2, highlights: ['All Gold items', 'Ganapathi Homa (fire ritual)', 'Coconut breaking ritual', 'Full Shodashopachara with Abhishekam'] },
-    ],
     faq: [
       { q: 'Should Ganapathi Pooja be done before every other ritual?', a: 'Yes, Ganapathi Pooja (Vighna Vinayaka Pooja) is traditionally the first puja performed at the start of any ceremony to seek Ganesha\'s blessings and remove obstacles.' },
     ],
@@ -133,11 +144,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Shiva Linga (if needed)', 'Panchamrit ingredients', 'Bilva leaves (108/1008)', 'Vibhuti (sacred ash)', 'Dhatura flowers', 'White flowers', 'Ghee & Camphor', 'Panchamrta Abhisheka items', 'Rudraksha for Archana'],
     samagriByYou: ['Abhisheka vessel (Kalasha)', 'Puja plates & lamps', 'Mats', 'Water containers'],
-    packages: [
-      { name: 'Silver', price: '₹5,300', duration: '2–3 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Panchamrit Abhishekam', 'Namakam & Chamakam chanting', '108 Bilva Archana', 'Vibhuti Prasad'] },
-      { name: 'Gold', price: '₹18,000', duration: '3–4 hrs', pandits: 2, highlights: ['All Silver items', '1008 Bilva Archana', 'Ashtottara Shatanamavali', 'Rudra Trisati', 'Shiva Sahasranama Archana'] },
-      { name: 'Platinum', price: '₹50,700', duration: '5+ hrs', pandits: 3, highlights: ['All Gold items', 'Ekadasha Rudrabhishekam (11 rounds)', 'Laghu Rudra or Maha Rudra', 'Full Rudra Homa', 'Brahmin Bhoj'] },
-    ],
     faq: [
       { q: 'What is the difference between Rudrabhishekam and Rudra Homa?', a: 'Rudrabhishekam is the bathing (Abhisheka) of Shiva Linga with sacred substances while chanting Sri Rudram. Rudra Homa is a fire ritual (Havan) to Lord Rudra. They can be combined for maximum benefit.' },
     ],
@@ -163,11 +169,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Homa kunda & Saamagri', 'Sesame seeds (Til)', 'Sacred herbs (Aushadi)', 'Ghee', 'Samidha (wood)', 'Bilva leaves', 'Vibhuti', 'Mrutyunjaya Yantra (in Platinum)'],
     samagriByYou: ['Mats & seating', 'Water containers', 'Plates for Prasad'],
-    packages: [
-      { name: 'Silver', price: '₹9,500', duration: '3 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Navagraha Pooja', 'Mrityunjaya Mantra Japa (1,008 times)', 'Homa with ghee & sesame', 'Vibhuti Prasad'] },
-      { name: 'Gold', price: '₹33,000', duration: '4–5 hrs', pandits: 2, highlights: ['All Silver items', 'Mrityunjaya Japa (11,000 times)', 'Rudrabhishekam', 'Extended Homa', 'Mrutyunjaya Yantra'] },
-      { name: 'Platinum', price: '₹88,000', duration: '6+ hrs', pandits: 3, highlights: ['All Gold items', 'Mrityunjaya Japa (1,25,000 times — Purashcharana)', 'Laghu Rudra Homa', 'Brahmin Bhoj', 'Special Yantra Puja'] },
-    ],
     faq: [
       { q: 'Can this homa be performed for someone who is ill?', a: 'Yes, this is one of the primary purposes of Maha Mrityunjaya Homa. The Yajamana can be present or the homa can be performed on their behalf with their name and Nakshatra (Sankalpa).' },
     ],
@@ -193,11 +194,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Vastu Mandala materials', 'Navadhanya', 'Turmeric & Kumkum', 'Homa Saamagri', 'Flowers & Mango leaves', 'Kalasha', 'Ghee & Camphor', 'Darba grass'],
     samagriByYou: ['Plates & vessels', 'Water containers', 'Mats', 'Lamps & oil'],
-    packages: [
-      { name: 'Silver', price: '₹13,300', duration: '3–4 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Punyahavachanam', 'Vastu Devata Puja (32 devatas)', 'Vastu Homa', 'Room-by-room purification'] },
-      { name: 'Gold', price: '₹24,000', duration: '4–5 hrs', pandits: 2, highlights: ['All Silver items', 'Navagraha Pooja', 'Extended Vastu Sukta chanting', 'Griha Shanti Japa', 'Kalasha Abhishekam'] },
-      { name: 'Platinum', price: '₹32,800', duration: '5+ hrs', pandits: 3, highlights: ['All Gold items', 'Vastu Bali', 'Full Griha Shanti Homa', 'Navagraha Homa', 'Brahmin Bhoj'] },
-    ],
     faq: [
       { q: 'Is Vastu Shanti the same as Gruhapravesha?', a: 'No. Vastu Shanti specifically corrects Vastu doshas and can be done for an existing home. Gruhapravesha is the housewarming ceremony done before first entry into a new home.' },
     ],
@@ -223,11 +219,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Kalasha & Puja items', 'Turmeric & Kumkum', 'Flowers', 'Coconut', 'Camphor & Agarbatti', 'Navagraha rice/grains', 'New cloth for baby', 'Betel leaves & nuts'],
     samagriByYou: ['New clothes for parents', 'Gifts for Purohit (Dakshina)', 'Baby\'s birth chart (if available)', 'Honey & ghee for Jatakarma'],
-    packages: [
-      { name: 'Silver', price: '₹5,500', duration: '1.5–2 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Punyahavachanam', 'Navagraha Puja', 'Namakarana ritual', 'Aarti & Prasad', 'Saamagri included if opted'] },
-      { name: 'Gold', price: '₹10,000', duration: '2–3 hrs', pandits: 1, highlights: ['All Silver items', 'Janam Kundali preparation', 'Jatakarma Sanskar', 'Nakshatra Shanti', 'Extended blessings & Archana'] },
-      { name: 'Platinum', price: '₹15,800', duration: '3+ hrs', pandits: 2, highlights: ['All Gold items', 'Ayusha Homa', 'Annaprashana blessings', 'Full Samskar documentation', 'Brahmin Bhoj'] },
-    ],
     faq: [
       { q: 'How is the name determined per Nakshatra?', a: 'Each Nakshatra has specific syllables (aksharas) associated with it. The first syllable of the child\'s name should begin with the syllable corresponding to their Janma Nakshatra. Our Purohit will guide you.' },
     ],
@@ -253,11 +244,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Yagnopaveeta (sacred thread)', 'Homa Saamagri', 'Samidha', 'Ghee', 'Flowers', 'Kalasha', 'Darbha grass', 'Vastra (cloth)', 'Navadhanya', 'All ritual items'],
     samagriByYou: ['New dhoti for the boy', 'New clothes for parents', 'Mangala Sutra (if applicable)', 'Dakshina for Purohit', 'Feast arrangements for guests'],
-    packages: [
-      { name: 'Silver', price: '₹19,300', duration: '6–7 hrs', pandits: 2, highlights: ['Ganapathi Pooja', 'Nandi Shradha', 'Chuda Karma', 'Yagnopaveeta Dharana', 'Gayatri Mantra Upadesa', 'Surya Namaskar', 'Bhiksha Vandana'] },
-      { name: 'Gold', price: '₹55,000', duration: '7–8 hrs', pandits: 3, highlights: ['All Silver items', 'Agni Pooja', 'Samavartana', 'Vedic Ashirvadam', 'Extended homa', 'Full Saamagri'] },
-      { name: 'Platinum', price: '₹1,23,300', duration: 'Full day', pandits: 4, highlights: ['All Gold items', 'Brahmin Bhoj (51+ guests)', 'Detailed Vedic documentation', 'Post-ceremony Sandhyavandana training', 'Dedicated coordinator'] },
-    ],
     faq: [
       { q: 'At what age should Upanayana be performed?', a: 'Traditionally between 7–12 years. However, it can be performed at any age before marriage. Our Purohits will advise the ideal age based on your tradition and Gotra.' },
       { q: 'Which communities perform Upanayana?', a: 'Upanayana is performed by Brahmin, Kshatriya and Vaishya communities (Dwija). The procedure varies by community — Smartha, Madhwa, Iyengar, etc. Our Purohits are trained in all traditions.' },
@@ -284,11 +270,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Kalasha', 'Flowers', 'Fruits basket', 'Turmeric & Kumkum', 'New sari/cloth', 'Bangles', 'Coconut', 'Betel leaves & nuts', 'Camphor & Agarbatti'],
     samagriByYou: ['Fruits and sweets for distribution', 'New clothes for the mother', 'Seating arrangements for guests'],
-    packages: [
-      { name: 'Silver', price: '₹9,800', duration: '2–3 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Punyahavachanam', 'Simantonnayana ritual', 'Navagraha Puja', 'Garbha Rakshana mantras', 'Aarti & Prasad'] },
-      { name: 'Gold', price: '₹18,500', duration: '3–4 hrs', pandits: 2, highlights: ['All Silver items', 'Lakshmi Puja', 'Ayusha Homa', 'Fruit basket offering', 'Extended Ashirvadam'] },
-      { name: 'Platinum', price: '₹27,800', duration: '4+ hrs', pandits: 2, highlights: ['All Gold items', 'Full Samskar documentation', 'Brahmin Bhoj', 'Dedicated coordinator', 'Horoscope consultation'] },
-    ],
     faq: [
       { q: 'Can Seemantha be done at home?', a: 'Yes, Seemantha is traditionally performed at home. Our Purohit will come to your home with all Saamagri.' },
     ],
@@ -314,11 +295,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Kalasha', 'Flowers & Garlands', 'Turmeric & Kumkum', 'Coconut', 'Banana', 'Camphor', 'Silver/brass plate for baby', 'New cloth for baby'],
     samagriByYou: ['Cooked rice', 'Ghee', 'Honey', 'Curd', 'Gold ring/ornament for gold water', 'New clothes for baby', 'Family members for blessings'],
-    packages: [
-      { name: 'Silver', price: '₹4,000', duration: '1–1.5 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Punyahavachanam', 'Annaprasana ritual with mantras', 'Navagraha Puja', 'First food ceremony', 'Family blessing'] },
-      { name: 'Gold', price: '₹9,500', duration: '2 hrs', pandits: 1, highlights: ['All Silver items', 'Ayusha Homa', 'Nakshatra Shanti', 'Extended Ashirvadam', 'Janam Kundali consultation'] },
-      { name: 'Platinum', price: '₹15,600', duration: '2+ hrs', pandits: 2, highlights: ['All Gold items', 'Full Samskar documentation', 'Brahmin Bhoj', 'Vastra (new clothes) offering'] },
-    ],
     faq: [
       { q: 'What foods are given at Annaprasana?', a: 'The first food is traditionally cooked rice (Annam) mixed with ghee, honey, curd, and sometimes a drop of gold-infused water. Our Purohit will guide on exact preparation.' },
     ],
@@ -344,11 +320,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Til (sesame seeds)', 'Darbha grass', 'Rice flour for Pinda', 'Flowers', 'Kalasha', 'Banana leaves', 'Honey & Ghee', 'Vastra for Brahmin'],
     samagriByYou: ['Cooked food for Brahmin Bhoj', 'Dakshina (cash for Brahmin)', 'Water containers for Tarpana', 'Names and death dates of ancestors'],
-    packages: [
-      { name: 'Silver', price: '₹2,500', duration: '2 hrs', pandits: 1, highlights: ['Sankalpam', 'Tarpana (3 generations)', 'Pinda Pradana', 'Pitru Stotra chanting', 'Saamagri included if opted'] },
-      { name: 'Gold', price: '₹8,500', duration: '3 hrs', pandits: 1, highlights: ['All Silver items', 'Narayana Bali (Preta Shanti)', 'Brahmin Bhoj (1 Brahmin)', 'Pitru Dosha Nivarana mantra'] },
-      { name: 'Platinum', price: '₹18,800', duration: '4+ hrs', pandits: 2, highlights: ['All Gold items', 'Tripindi Shradha', 'Extended Pinda Pradana', 'Brahmin Bhoj (5 Brahmins)', 'Cow and food donation'] },
-    ],
     faq: [
       { q: 'Can Shradha be performed if we don\'t know the exact date of death?', a: 'Yes. Amavasya Shradha (on new moon day) or Mahalaya Amavasya (during Pitru Paksha) can be performed when the exact date is unknown. Our Purohit will guide you.' },
     ],
@@ -374,11 +345,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['9-color cloths (Navagraha Vastra)', 'Navadhanya (9 grains)', 'Specific flowers for each graha', 'Homa Saamagri', 'Ghee & Til', 'Samidha', 'Navagraha Yantra (Platinum)'],
     samagriByYou: ['Mats & seating', 'Water containers', 'Plates for Prasad'],
-    packages: [
-      { name: 'Silver', price: '₹9,000', duration: '3–4 hrs', pandits: 2, highlights: ['Ganapathi Pooja', 'Navagraha Pooja (9 deities)', 'Navagraha Homa (108 ahutis each)', 'Navagraha Shanti Japa', 'Navagraha Vastra offering'] },
-      { name: 'Gold', price: '₹22,000', duration: '4–5 hrs', pandits: 2, highlights: ['All Silver items', '1008 ahutis per graha', 'Navagraha Shanti Mantra Japa (10,000 each)', 'Navagraha Yantra Puja', 'Extended homa'] },
-      { name: 'Platinum', price: '₹35,800', duration: '5+ hrs', pandits: 3, highlights: ['All Gold items', 'Individual Graha Japa (as per horoscope)', 'Brahmin Bhoj', 'Astrological consultation', 'Yantra installation'] },
-    ],
     faq: [
       { q: 'Should I get a horoscope reading before Navagraha Homa?', a: 'It is recommended. A horoscope reading helps identify which specific Graha is most afflicted. This allows us to perform more targeted Japa for that planet within the homa. We can arrange an astrology consultation along with booking.' },
     ],
@@ -404,11 +370,6 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Ganesha idol', '21 types of leaves (Patri)', '21 Modaks', 'Durva grass', 'Red Hibiscus flowers', 'Ghee', 'Samidha', 'Homa Saamagri', 'Coconut'],
     samagriByYou: ['Mats & seating', 'Plates for Prasad', 'Additional Modaks for distribution (optional)'],
-    packages: [
-      { name: 'Silver', price: '₹8,300', duration: '2–3 hrs', pandits: 1, highlights: ['Ganapathi Dhyana & Sankalpam', '21-Patri Archana', 'Gana Homa (1,008 ahutis)', 'Durva Archana', 'Modak Prasad', 'Saamagri included if opted'] },
-      { name: 'Gold', price: '₹28,000', duration: '3–4 hrs', pandits: 2, highlights: ['All Silver items', '1,008 Modak offering', 'Ganapathi Sahasranama Archana', 'Extended Homa (10,000 ahutis)', 'Shri Ganesh Stotra chanting'] },
-      { name: 'Platinum', price: '₹88,000', duration: '4+ hrs', pandits: 3, highlights: ['All Gold items', '1,25,000 Japa Purashcharana', 'Full Shodashopachara Puja', 'Brahmin Bhoj', 'Ganesha Yantra installation'] },
-    ],
     faq: [
       { q: 'Is Gana Homa always done before Gruhapravesha?', a: 'Yes, Ganapathi Puja or Homa is the first ritual in virtually every Hindu ceremony. For Gruhapravesha, a standalone Gana Homa is often done, followed by Vastu and Navagraha Homas.' },
     ],
@@ -434,13 +395,40 @@ export const PUJA_DETAILS: Record<string, PujaDetail> = {
     ],
     samagriByUs: ['Lakshmi & Kubera photos/idols', 'Lotus flowers', 'Yellow & red flowers', 'Gold coins (symbolic)', 'Kumkum', 'Turmeric', 'Ghee', 'Homa Saamagri', 'Sri Yantra', 'Kubera Yantra'],
     samagriByYou: ['Plates & vessels', 'Mats', 'Water containers'],
-    packages: [
-      { name: 'Silver', price: '₹9,500', duration: '3 hrs', pandits: 1, highlights: ['Ganapathi Pooja', 'Lakshmi & Kubera Puja', 'Sri Sukta Japa', 'Kubera Mantra Japa (1,008)', 'Lakshmi Kubera Homa', 'Kumkum Prasad'] },
-      { name: 'Gold', price: '₹35,000', duration: '3–4 hrs', pandits: 2, highlights: ['All Silver items', 'Sri Sukta Homa', 'Kubera Ashtottara Archana', 'Extended Japa (11,000)', 'Yantra Puja & installation'] },
-      { name: 'Platinum', price: '₹88,000', duration: '4+ hrs', pandits: 3, highlights: ['All Gold items', 'Sri Sukta Purashcharana (1,25,000)', 'Brahmin Bhoj', 'Business vastu consultation', 'Special Yantra installation'] },
-    ],
     faq: [
       { q: 'Can this homa be done for a business/office?', a: 'Absolutely. Lakshmi Kubera Homa is extremely popular for business establishments and offices. Our Purohit will also perform Vastu Puja for the premises if needed.' },
     ],
   },
 }
+
+import { PUJA_CONTENT } from './puja-content'
+
+const empty: PujaContent = { about: [], sections: [], insights: [], benefits: [], samagriByUs: [], samagriByYou: [], inclusions: [], notes: [], packages: [] }
+
+function build(): Record<string, PujaDetail> {
+  const out: Record<string, PujaDetail> = {}
+  const ids = new Set([...Object.keys(LEGACY), ...Object.keys(PUJA_CONTENT)])
+  for (const id of ids) {
+    const l = LEGACY[id]
+    const c = PUJA_CONTENT[id] ?? empty
+    const pick = <T,>(a: T[], b?: T[]) => (a.length ? a : b ?? [])
+    out[id] = {
+      about: c.about,
+      sections: c.sections,
+      insights: pick(c.insights, l?.keyInsights),
+      benefits: pick(c.benefits, l?.benefits),
+      samagriByUs: pick(c.samagriByUs, l?.samagriByUs),
+      samagriByYou: pick(c.samagriByYou, l?.samagriByYou),
+      inclusions: c.inclusions,
+      notes: c.notes,
+      packages: c.packages,
+      procedure: c.packages.length ? undefined : l?.procedure,
+      duration: l?.duration,
+      bestTime: l?.bestTime,
+      faq: l?.faq,
+    }
+  }
+  return out
+}
+
+export const PUJA_DETAILS: Record<string, PujaDetail> = build()

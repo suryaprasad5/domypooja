@@ -67,7 +67,7 @@ export default function PujaServicesPage() {
         </div>
         {/* Pricing note */}
         <div style={{ background:'rgba(249,115,22,0.15)',border:'1px solid rgba(249,115,22,0.3)',borderRadius:12,padding:'12px 20px',maxWidth:580,margin:'0 auto 28px',fontSize:'0.83rem',color:'rgba(255,255,255,0.85)',lineHeight:1.6 }}>
-          💡 <strong>Pricing Note:</strong> Prices shown are indicative ranges (e.g. ₹5,000 – ₹22,000). Exact pricing depends on Saamagri requirements, Alankara/Decoration and scale of ceremony. Contact us for a customised quote.
+          💡 <strong>Quotation on request:</strong> Prices are not listed. Contact us with your date, venue and requirements, and we will share a customised quotation on WhatsApp.
         </div>
         <div style={{ margin:'0 auto 24px' }}><SanskritQuote quote={Q.agne} variant="dark" /></div>
         <div style={{ display:'flex',alignItems:'center',gap:8,justifyContent:'center',fontSize:'0.8rem',color:'rgba(255,255,255,0.5)' }}>
@@ -144,7 +144,7 @@ export default function PujaServicesPage() {
 
             {/* Pricing reminder */}
             <div style={{ background:'rgba(249,115,22,0.06)',border:'1px solid var(--border-warm)',borderRadius:10,padding:'12px 14px',marginBottom:16,fontSize:'0.75rem',color:'var(--saffron-deep)',lineHeight:1.55 }}>
-              💡 Prices shown are ranges. Saamagri & Alankara available on request. Contact us for exact quote.
+              💡 No prices are listed — contact us for a quotation. Saamagri &amp; Alankara arranged only if opted.
             </div>
 
             <div style={{ display:'flex',flexDirection:'column',gap:10 }}>
@@ -168,7 +168,7 @@ export default function PujaServicesPage() {
                 </div>
               </div>
               <select style={{ padding:'8px 14px',borderRadius:10,border:'1px solid var(--border-warm)',fontFamily:'var(--font-body)',fontSize:'0.84rem',background:'white',cursor:'pointer',outline:'none' }}>
-                <option>Most Popular</option><option>Price: Low to High</option><option>Alphabetical</option>
+                <option>Most Popular</option><option>Alphabetical</option>
               </select>
             </div>
 
@@ -249,9 +249,7 @@ function ServiceGrid({ items, badgeColors, badgeLabels }: {
             <div style={{ fontFamily:'var(--font-display)',fontSize:'0.88rem',fontWeight:600,color:'var(--text-dark)',lineHeight:1.3,marginBottom:2 }}>{s.name}</div>
             <SaName id={s.id} size="xs" mb={6} />
             <div style={{ fontSize:'0.7rem',color:'var(--text-faint)',marginTop:'auto',marginBottom:10,lineHeight:1.4 }}>
-              {s.price.startsWith('₹')
-                ? <><span style={{ color:'var(--text-faint)' }}>Range: </span><strong style={{ color:'var(--saffron)',fontSize:'0.82rem' }}>{s.price}</strong></>
-                : s.price}
+              Quotation on request
             </div>
             <div style={{ display:'flex',gap:6 }}>
               <Link href={`/puja/${s.id}`}

@@ -2,7 +2,7 @@ import { Sa, SaInline } from '@/components/shared/Sa'
 const ADVS = [
   { icon: '✔️', teal: false, title: 'Verified & Well-Trained Purohits/Pandits', desc: 'All our Purohits and Pandits are verified, experienced and trained in authentic Vedic traditions across all communities.' },
   { icon: '🗣️', teal: true,  title: 'Kannada, Telugu, Hindi & English', desc: 'We provide services in Kannada, Telugu, Hindi and English — ensuring ceremonies are performed in your preferred language.' },
-  { icon: '📦', teal: false, title: 'Saamagri Included (If Opted)', desc: 'Complete Saamagri including Alankara/Decoration arranged and delivered. Pricing shared based on your exact requirements.' },
+  { icon: '📦', teal: false, title: 'Saamagri Included (If Opted)', desc: 'Complete Saamagri including Alankara/Decoration arranged and delivered. Quotation shared based on your exact requirements.' },
   { icon: '🕉️', teal: true,  title: 'All Three Main Categories Covered', desc: 'Shodasha Samskaras, Homas/Shantis/Remedies and General Poojas — every spiritual need of your family in one place.' },
   { icon: '💬', teal: false, title: 'Constant Customer Updates', desc: 'We keep you informed at every step — from booking confirmation to ceremony completion. Dedicated support throughout.' },
   { icon: '🎁', teal: true,  title: 'All users get Muhurtam free', desc: 'Get your auspicious date (Muhurtam) identified free of cost — for every user, on every booking.' },

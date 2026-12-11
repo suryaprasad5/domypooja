@@ -115,7 +115,6 @@ export default async function AccountPage() {
                         <div style={{ fontSize: '1.8rem' }}>{s.emoji}</div>
                         <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-dark)', lineHeight: 1.25 }}>{s.name}</div>
                         <SaName id={s.id} size="xs" mb={2} />
-                        <div style={{ fontSize: '0.76rem', color: 'var(--saffron-deep)' }}>{s.price}</div>
                         <div style={{ display: 'flex', gap: 6, marginTop: 'auto' }}>
                           <Link href={`/puja/${s.id}`} style={{ flex: 1, textAlign: 'center', padding: '6px 8px', borderRadius: 8, border: '1.5px solid var(--border)', color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 600, textDecoration: 'none' }}>Details</Link>
                           <AddToCartButton serviceId={s.id} />

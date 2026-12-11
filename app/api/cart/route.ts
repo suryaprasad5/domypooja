@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const pkg = ids.length === 1 && typeof b.packageName === 'string' && validPkgs.includes(b.packageName) ? b.packageName : null
     await sql()`
       insert into cart_items (user_id, service_id, service_name, package_name, price_range)
-      values (${uid}::uuid, ${svc.id}, ${svc.name}, ${pkg}, ${svc.price})
+      values (${uid}::uuid, ${svc.id}, ${svc.name}, ${pkg}, null)
       on conflict (user_id, service_id)
       do update set package_name = coalesce(excluded.package_name, cart_items.package_name)`
     added++

@@ -71,7 +71,6 @@ export default function OrderCard({ order, status, current, user }: {
             <span style={{ color: 'var(--text-dark)', fontWeight: 600 }}>
               {it.serviceName}{it.packageName ? <span style={{ color: 'var(--text-faint)', fontWeight: 400 }}> · {it.packageName}</span> : null}
             </span>
-            <span style={{ color: 'var(--saffron-deep)', whiteSpace: 'nowrap', fontSize: '0.78rem' }}>{it.priceRange || ''}</span>
           </div>
         ))}
       </div>

@@ -43,7 +43,7 @@ export default function FeaturedPujas() {
               <SaName id={p.id} mb={8} />
               {p.description && <div style={{ fontSize:'0.8rem',color:'var(--text-muted)',lineHeight:1.55,marginBottom:16 }}>{p.description.slice(0,70)}…</div>}
               <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between' }}>
-                <div style={{ fontSize:'0.8rem',color:'var(--text-faint)' }}>From <strong style={{ color:'var(--saffron)',fontSize:'1.05rem' }}>{p.price.split('–')[0].trim()}</strong></div>
+                <div style={{ fontSize:'0.8rem',color:'var(--text-faint)' }}>Quotation on request</div>
                 <span style={{ padding:'7px 16px',borderRadius:'999px',border:'1.5px solid var(--saffron)',color:'var(--saffron)',fontSize:'0.78rem',fontWeight:600 }}>Book</span>
               </div>
             </div>

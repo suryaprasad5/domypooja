@@ -2,7 +2,7 @@ import { Sa, SaInline } from '@/components/shared/Sa'
 const STEPS = [
   { icon: '🔍', title: 'Select a Pooja', desc: 'Browse 118+ Vedic services — Samskaras, Homas, Shantis or General Poojas. Pick the ceremony that suits your occasion.' },
   { icon: '🙏', title: 'Book a Purohit/Pandit', desc: 'Choose your language preference — Kannada, Telugu, Hindi or English. We assign a verified, well-trained Purohit for you.' },
-  { icon: '✅', title: 'Confirm & Customise', desc: 'Let us know if you need Saamagri (including Alankara/Decoration). We share exact pricing based on your requirements.' },
+  { icon: '✅', title: 'Confirm & Customise', desc: 'Let us know if you need Saamagri (including Alankara/Decoration). We then share a quotation based on your requirements.' },
   { icon: '🎉', title: 'Ceremony Day', desc: 'Your Purohit/Pandit arrives with all Saamagri (if opted). You are kept updated at every step of the process.' },
 ]
 export default function HowItWorks() {

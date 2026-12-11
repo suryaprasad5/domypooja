@@ -60,7 +60,7 @@ export default function CartClient({ initialItems, defaults }: { initialItems: I
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.9rem', color: 'var(--text-dark)', margin: '6px 0' }}>Request saved!</h1>
 <Sa t={"Request saved!"} tone="light" size="lg" mb={4} />
           <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: 6 }}>
-            Your order <strong>{done.orderNo}</strong> is in your account. Please send the pre-filled message on WhatsApp so we can confirm the details and exact pricing.
+            Your order <strong>{done.orderNo}</strong> is in your account. Please send the pre-filled message on WhatsApp so we can confirm the details and share your quotation.
           </p>
           <a href={done.url} target="_blank" rel="noreferrer" style={{ display: 'block', margin: '22px 0 12px', padding: 15, borderRadius: 999, background: '#25D366', color: 'white', fontWeight: 700, textDecoration: 'none' }}>💬 Send on WhatsApp</a>
           <Link href="/account" style={{ color: 'var(--saffron-deep)', fontWeight: 600, fontSize: '0.9rem' }}>View my orders →</Link>
@@ -105,14 +105,14 @@ export default function CartClient({ initialItems, defaults }: { initialItems: I
                   <Link href={`/puja/${i.serviceId}`} style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-dark)', textDecoration: 'none' }}>{i.serviceName}</Link>
                   <SaName id={i.serviceId} size="xs" mb={2} />
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-faint)', marginTop: 2 }}>
-                    {i.packageName ? `${i.packageName} package · ` : ''}<span style={{ color: 'var(--saffron-deep)' }}>{i.priceRange}</span>
+                    {i.packageName ? `${i.packageName}${/^(Silver|Gold|Platinum)/.test(i.packageName) ? ' package' : ''}` : 'Quotation on request'}
                   </div>
                 </div>
                 <button onClick={() => remove(i.serviceId)} aria-label={`Remove ${i.serviceName}`} style={{ background: 'none', border: '1.5px solid var(--border)', borderRadius: 999, padding: '5px 12px', color: 'var(--text-muted)', fontSize: '0.76rem', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Remove</button>
               </div>
             ))}
             <div style={{ marginTop: 16, background: 'var(--ivory-warm)', borderRadius: 10, padding: '12px 14px', fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-              💡 No payment now. Prices are indicative ranges — we confirm the exact amount (including Saamagri and Alankara, if you opt) on WhatsApp.
+              💡 No payment now. We share a quotation (including Saamagri and Alankara, if you opt) on WhatsApp.
             </div>
           </div>
 

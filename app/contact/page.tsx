@@ -7,7 +7,7 @@ import { Sa, SaInline } from '@/components/shared/Sa'
 
 const FAQS = [
   { q:'How quickly can I book a Purohit/Pandit?', a:'For most cities, we can arrange a Purohit/Pandit within 24–48 hours. For popular dates and major festivals, we recommend booking 7–10 days in advance.' },
-  { q:'Is the puja samagri included in the price?', a:'Yes! All our packages include complete puja samagri delivered to your home before the ceremony. You need not source or arrange anything.' },
+  { q:'Is the puja samagri included?', a:'Saamagri (including Alankara/Decoration) is arranged only if you opt for it. Let us know when you contact us and we will include it in your quotation.' },
   { q:'Can I request a Purohit/Pandit from my community?', a:'Absolutely. We have Purohits/Pandits from virtually all Hindu traditions — North Indian, South Indian, Bengali, Gujarati, Marathi and more. Specify your preference when booking.' },
   { q:'How do I register as a Purohit/Pandit on DoMyPooja?', a:'Fill out the contact form, select "Purohit/Pandit Registration," and our team will contact you within 24 hours with the process and verification requirements.' },
   { q:'What is the refund policy if I cancel?', a:'We offer a 100% refund for cancellations made 48+ hours before the ceremony. For later cancellations, we provide free rescheduling.' },
