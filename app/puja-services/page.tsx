@@ -56,8 +56,8 @@ export default function PujaServicesPage() {
           <span style={{ fontFamily:'var(--font-devan)',fontSize:'50vw',color:'rgba(255,255,255,0.025)',lineHeight:1 }}>ॐ</span>
         </div>
         <div style={{ display:'inline-flex',alignItems:'center',gap:8,fontSize:'0.72rem',fontWeight:700,letterSpacing:'2.5px',textTransform:'uppercase',color:'#FDE68A',marginBottom:14 }}>✦ Kannada Pooja Services · Bengaluru <SaInline t={"Kannada Pooja Services · Bengaluru"} /> ✦</div>
-        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom: 2 }}>118 Pooja & Ritual Services</h1>
-<Sa t={"118 Pooja & Ritual Services"} tone="dark" size="lg" mb={16} />
+        <h1 style={{ fontFamily:'var(--font-display)',fontSize:'clamp(2.4rem,4.5vw,3.8rem)',fontWeight:700,color:'white',marginBottom: 2 }}>Pooja & Ritual Services</h1>
+<Sa t={"Pooja & Ritual Services"} tone="dark" size="lg" mb={16} />
         <p style={{ fontSize:'1.05rem',color:'rgba(255,255,255,0.65)',maxWidth:560,margin:'0 auto 16px' }}>
           Shodasha Samskaras · Homas & Shantis · General Poojas — performed by verified Purohits/Pandits across Bengaluru.
         </p>

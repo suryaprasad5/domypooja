@@ -5,7 +5,7 @@ import type { PujaContent } from './puja-details'
 export const PUJA_CONTENT: Record<string, PujaContent> = {
  "aksharabhyasa": {
   "about": [
-   "ksharabhyasam is one of the 16 sanskaras to be performed, in which when the baby attains age two years and above will be initiated to write the first letter for the first time in order to get the blessings from Matha Saraswati and Lord Ganesh by performing the Aksharabhyasam pooja to start their schooling life successfully.",
+   "Aksharabhyasam is one of the 16 sanskaras to be performed, in which when the baby attains age two years and above will be initiated to write the first letter for the first time in order to get the blessings from Matha Saraswati and Lord Ganesh by performing the Aksharabhyasam pooja to start their schooling life successfully.",
    "Aksharabhyasam is also known as Vidhyarambham is a religious function in which the baby is given initiation for education. By doing this ceremony as per shastras, the child is ready to receive formal school education with the blessings of Lord Ganesha and Matha Saraswati.",
    "This ceremony is one of the Shodasha Samskara (16 Sanskaras), which every Hindu has to undergo. The meaning of Akshara is alphabets in Sanskrit. Abhyasam means to practice. Aksharabhyasam aims at giving the initial practice of writing letters to the child. This ceremony is generally performed when the baby turns two or two and a half years old."
   ],
@@ -449,7 +449,7 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
  "marriage": {
   "about": [
    "Marriage or wedlock is a culturally recognized union between people called spouses. It is a \"commitment, a decision to do, all through life, that will express your love towards each other\". Marriage holds its own prominent and distinguished place in everyone's life. We believed that a happy marriage is the union of two good forgivers! It is generally a transitional state from Brahmacharayashram to Grihasthashramam.",
-   "a transitional state from Brahmacharayashram to Grihasthashramam.",
+   "It is generally a transitional state from Brahmacharayashram to Grihasthashramam.",
    "Marriage is an integral part of our society. It is a life-long journey that thrives on love, commitment, trust, respect, communication, patience, and companionship. Getting married is one of the most precious moments of a person that becomes an inevitable joy in the path of life.",
    "Married life is the sense of unity, intimacy, and love between the husband and wife physically, mentally, and spiritually. That is why we say wife to be our better half or Ardhangani in Hindu tradition."
   ],
@@ -3324,6 +3324,25 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
      "Ashirvachanam",
      "Prasad Distribution"
     ]
+   },
+   {
+    "name": "Maha Rudra Homam",
+    "tier": null,
+    "pandits": 30,
+    "label": "30-60 Purohits + All Pooja Materials",
+    "summary": [
+     "In this package a total of 1331 Rudrams will be chanted and Dasamsha homam, i.e. 121 times Homam, is performed. The whole pooja duration depends on the number of Purohits and days: with 30-40 Purohits the pooja takes 3 days, with 50-60 Purohits it takes 2 days."
+    ],
+    "procedure": [
+     "Ganapathi pooja",
+     "Punyaha Vachanam & Maha Sankalpam",
+     "Kalasa and Navagraha Pooja",
+     "Rudram chanting 1331 times",
+     "Maha Rudra Homam",
+     "Poornahuti",
+     "Ashirvachanam",
+     "Prasad Distribution"
+    ]
    }
   ]
  },
@@ -3577,7 +3596,7 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
    "Sri Sukta Homam is a powerful Vedic ritual dedicated to Goddess Mahalakshmi, the divine consort of Lord Vishnu. This sacred Homam helps remove financial difficulties, debts, and hardships, while restoring health, wealth, and peace in one's life.",
    "The mantras from the Sri Suktam praise the beauty, power, and divine qualities of Goddess Lakshmi, invoking her blessings for abundance and happiness.",
    "\"Aarogyam Bhaskarat Itchath Sriyam Itchath Hutasanath\"",
-   "signifies that health is attained through worship of Lord Surya, and wealth through worship of Goddess Lakshmi with sacred fire rituals."
+   "The verse \"Aarogyam Bhaskarat Itchath Sriyam Itchath Hutasanath\" signifies that health is attained through worship of Lord Surya, and wealth through worship of Goddess Lakshmi with sacred fire rituals."
   ],
   "sections": [
    {
@@ -7638,6 +7657,18 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
      "Based on your location in the city, we can perform the Hiranya Srardham at your home or in our Centre.",
      "All Srardham Materials will be brought by us on request."
     ]
+   },
+   {
+    "heading": "Hiranya Srardham Ceremony Notes",
+    "paras": [],
+    "items": [
+     "Hiranya Srardham is performed when the Kartha is unable to provide cooked food to the Brahmins; rice, dal, raw banana and banana are given instead.",
+     "The ceremony takes about 20-30 minutes.",
+     "The Srardham date can be fixed by us as per Thithi, if requested.",
+     "All Srardham materials will be brought by us on request.",
+     "We can arrange Annadhanam (Brahmin Bhojan) at our place also.",
+     "Pooja is performed as per Thithi, Gotra and Veda."
+    ]
    }
   ],
   "insights": [
@@ -7766,6 +7797,19 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
      "Our Purohit will perform Tharpanam in your home.",
      "All materials required for Tharpanam will be brought by us."
     ]
+   },
+   {
+    "heading": "Our Services",
+    "paras": [],
+    "items": [
+     "Ambulance service for cremation, along with Shradhanjali van, Hearse van and Freezer box services.",
+     "Funeral services are performed as per Vedic ways by our team.",
+     "Our team will reach in just a few hours.",
+     "Experienced Purohits, highly qualified in performing death rituals.",
+     "All pooja items and dhanam items can be arranged by us.",
+     "Best quality food can be provided if performed at our place.",
+     "Pooja is performed as per Thithi, Gotra, Language and Veda."
+    ]
    }
   ],
   "insights": [
@@ -7839,6 +7883,27 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
      "The Varushabdigam ceremony has performed on the same Thithi that the particular person passed away. This ceremony has to be done along with Masikam, Sodha Kumbam & Subham.",
      "The Pooja is performed as per the Gotra & Veda of a person.",
      "The Varushabdigam ceremony takes place for 3-4 days based on the Gotra, Veda & Community of the Kartha."
+    ]
+   },
+   {
+    "heading": "Tharpanam Subscription",
+    "paras": [],
+    "items": [
+     "Our Purohit will come to your home and perform Tharpanam. It takes a maximum of 15 minutes and is usually done on Amavasya.",
+     "Choose one-time, 3 months, 6 months or 12 months (1 year).",
+     "Once subscribed, we will call you one day before each Tharpanam and reach your place at the scheduled time.",
+     "Dakshina and all pooja materials are included."
+    ]
+   },
+   {
+    "heading": "Thithi (Devasam) Details",
+    "paras": [],
+    "items": [
+     "We can update you on the Thithi date using Panchangam.",
+     "We will deliver all the materials required for the Thithi.",
+     "Best quality food can be provided if performed at our place.",
+     "Pooja is performed as per Thithi, Gotra, Language and Veda.",
+     "After the first-year Thithi (Varushabdigam), from the second year onwards the Thithi (Pinda-dhanam) is performed every year on the same Thithi and Paksha."
     ]
    }
   ],
