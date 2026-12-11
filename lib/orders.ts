@@ -28,7 +28,7 @@ export async function getCartItems(userId: string) {
   return (await sql()`
     select service_id as "serviceId", service_name as "serviceName",
            package_name as "packageName", price_range as "priceRange"
-    from cart_items where user_id = ${userId}::uuid order by created_at`) as unknown as {
+    from cart_items where user_id = ${userId}::uuid and item_type = 'service' order by created_at`) as unknown as {
       serviceId: string; serviceName: string; packageName: string | null; priceRange: string | null
     }[]
 }

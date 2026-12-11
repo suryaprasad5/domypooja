@@ -57,6 +57,8 @@ export const TITLES: Record<string, string> = {
   // ── Services page ──
   'Kannada Pooja Services · Bengaluru': 'कन्नडपूजासेवाः · बेङ्गलूरु',
   'Pooja & Ritual Services': 'पूजा-अनुष्ठानसेवाः',
+  'Pooja Bhandar': 'पूजाभाण्डारः',
+  'Admin': 'प्रशासनम्',
   'Need Help Choosing?': 'चयने साहाय्यम् अपेक्ष्यते?',
 
   // ── Blog ──

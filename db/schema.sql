@@ -68,3 +68,71 @@ create table if not exists order_items (
 );
 
 create index if not exists order_items_order_idx on order_items (order_id);
+
+-- ===== Shop + admin (physical products) =====
+
+alter table cart_items add column if not exists item_type  text not null default 'service';
+alter table cart_items add column if not exists product_id text;
+alter table cart_items add column if not exists quantity   int  not null default 1;
+
+alter table orders add column if not exists quoted_amount  int;
+alter table orders add column if not exists payment_status text not null default 'pending';
+
+create table if not exists products (
+  id               text primary key,
+  name             text not null,
+  category         text not null,
+  description      text not null default '',
+  price            int  not null check (price >= 0),
+  mrp              int,
+  stock            int  not null default 0 check (stock >= 0),
+  images           text[] not null default '{}',
+  related_service  text,
+  featured         boolean not null default false,
+  active           boolean not null default true,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now()
+);
+create index if not exists products_category_idx on products (category);
+
+create table if not exists product_images (
+  id            uuid primary key default gen_random_uuid(),
+  content_type  text not null,
+  data_b64      text not null,
+  created_at    timestamptz not null default now()
+);
+
+create sequence if not exists shop_order_seq start 5001;
+
+create table if not exists shop_orders (
+  id              uuid primary key default gen_random_uuid(),
+  order_no        text not null unique,
+  user_id         uuid not null references users(id) on delete cascade,
+  status          text not null default 'placed'
+                  check (status in ('placed','confirmed','shipped','delivered','cancelled')),
+  payment_status  text not null default 'pending'
+                  check (payment_status in ('pending','paid','refunded')),
+  full_name       text not null,
+  phone           text not null,
+  address_line    text not null,
+  area            text,
+  city            text not null,
+  state           text,
+  pincode         text not null,
+  notes           text,
+  subtotal        int  not null default 0,
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+create index if not exists shop_orders_user_idx on shop_orders (user_id, created_at desc);
+
+create table if not exists shop_order_items (
+  id           uuid primary key default gen_random_uuid(),
+  order_id     uuid not null references shop_orders(id) on delete cascade,
+  product_id   text not null,
+  name         text not null,
+  unit_price   int  not null,
+  quantity     int  not null check (quantity > 0),
+  image        text
+);
+create index if not exists shop_order_items_idx on shop_order_items (order_id);

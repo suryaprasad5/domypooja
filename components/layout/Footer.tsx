@@ -20,6 +20,7 @@ const quickLinks = [
   { href:'/puja-services',  label:'Pooja Services' },
   { href:'/puja-services?filter=samskaras', label:'Shodasha Samskaras' },
   { href:'/epuja',          label:'E-Pooja Online' },
+  { href:'/shop',          label:'Pooja Bhandar' },
   { href:'/blog',           label:'Blog & Articles' },
   { href:'/contact',        label:'Contact Us' },
   { href:'/account',        label:'My Account / Login' },

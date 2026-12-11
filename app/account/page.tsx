@@ -5,6 +5,7 @@ import { getOrders, getCartItems } from '@/lib/orders'
 import { displayStatus, isCurrent } from '@/lib/order-types'
 import { istToday } from '@/lib/dates'
 import { SERVICES } from '@/data/services'
+import { getShopOrders, getCartProducts, inr, SHOP_STATUS_LABEL } from '@/lib/shop'
 import { waLink } from '@/lib/config'
 import OrderCard from '@/components/account/OrderCard'
 import ProfileCard from '@/components/account/ProfileCard'
@@ -24,7 +25,11 @@ export default async function AccountPage() {
   const user = await getCurrentUser()
   if (!user) redirect('/login?next=/account')
 
-  const [orders, cart] = await Promise.all([getOrders(user.id), getCartItems(user.id)])
+  const [orders, cart, shopOrders, cartProducts] = await Promise.all([
+    getOrders(user.id), getCartItems(user.id),
+    getShopOrders(user.id).catch(() => []), getCartProducts(user.id).catch(() => []),
+  ])
+  const cartTotal = cart.length + cartProducts.length
   const today = istToday()
 
   const current = orders
@@ -40,7 +45,7 @@ export default async function AccountPage() {
     { n: current.length, l: 'Current / upcoming' },
     { n: completed, l: 'Poojas completed' },
     { n: orders.length, l: 'Total orders' },
-    { n: cart.length, l: 'In your cart' },
+    { n: cartTotal, l: 'In your cart' },
   ]
 
   return (
@@ -54,6 +59,7 @@ export default async function AccountPage() {
             <div style={{ marginTop: 12 }}><SanskritQuote quote={Q.anando} variant="dark" align="left" compact /></div>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <Link href="/shop" style={{ padding: '10px 22px', borderRadius: 999, border: '1.5px solid rgba(255,255,255,0.5)', color: 'white', fontWeight: 700, fontSize: '0.86rem', textDecoration: 'none' }}>🛍 Pooja Bhandar</Link>
             <Link href="/puja-services" style={{ padding: '10px 22px', borderRadius: 999, background: 'var(--saffron)', color: 'white', fontWeight: 700, fontSize: '0.86rem', textDecoration: 'none' }}>+ Book a Pooja</Link>
             <LogoutButton />
           </div>
@@ -105,6 +111,28 @@ export default async function AccountPage() {
                 ))}
               </div>
 
+              {shopOrders.length > 0 && (
+                <>
+                  <h2 style={h2}>Pooja Bhandar orders</h2>
+                  <div style={{ display: 'grid', gap: 14, marginBottom: 36, marginTop: 10 }}>
+                    {shopOrders.map(o => (
+                      <div key={o.id} style={card}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
+                          <div><strong>{o.orderNo}</strong><div style={{ fontSize: '0.76rem', color: 'var(--text-faint)' }}>{o.placedAt}</div></div>
+                          <div style={{ textAlign: 'right' }}>
+                            <span style={{ display: 'inline-block', padding: '3px 12px', borderRadius: 999, background: o.status === 'cancelled' ? '#F1F5F9' : o.status === 'delivered' ? '#DCFCE7' : '#FEF3C7', color: o.status === 'cancelled' ? '#475569' : o.status === 'delivered' ? '#166534' : '#92400E', fontSize: '0.76rem', fontWeight: 700 }}>{SHOP_STATUS_LABEL[o.status]}</span>
+                            <div style={{ fontSize: '0.76rem', color: 'var(--text-faint)', marginTop: 4 }}>{o.paymentStatus === 'paid' ? 'Paid' : o.paymentStatus === 'refunded' ? 'Refunded' : 'Payment pending'}</div>
+                          </div>
+                        </div>
+                        {o.items.map((i, n) => <div key={n} style={{ fontSize: '0.88rem', padding: '4px 0', color: 'var(--text-dark)' }}>{i.name} <span style={{ color: 'var(--text-faint)' }}>× {i.quantity} · {inr(i.unitPrice * i.quantity)}</span></div>)}
+                        <div style={{ borderTop: '1px dashed var(--border)', marginTop: 8, paddingTop: 8, display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}><span style={{ color: 'var(--text-muted)' }}>Total (shipping extra)</span><strong>{inr(o.subtotal)}</strong></div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-faint)', marginTop: 6 }}>Deliver to: {[o.addressLine, o.area, o.city, o.state, o.pincode].filter(Boolean).join(', ')}</div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
               {suggestions.length > 0 && (
                 <>
                   <h2 style={h2}>Suggested for you</h2>
@@ -130,15 +158,16 @@ export default async function AccountPage() {
             <aside style={{ display: 'grid', gap: 18 }}>
               <div style={card}>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: 'var(--text-dark)', marginBottom: 10 }}>🛒 My cart</h3>
-                {cart.length === 0 ? (
+                {cartTotal === 0 ? (
                   <p style={{ fontSize: '0.84rem', color: 'var(--text-faint)' }}>Your cart is empty.</p>
                 ) : (
                   <ul style={{ listStyle: 'none', marginBottom: 12 }}>
                     {cart.map(c => <li key={c.serviceId} style={{ fontSize: '0.84rem', padding: '6px 0', borderBottom: '1px dashed var(--border)', color: 'var(--text-dark)' }}>{c.serviceName}{c.packageName ? <span style={{ color: 'var(--text-faint)' }}> · {c.packageName}</span> : null}</li>)}
+                    {cartProducts.map(c => <li key={c.productId} style={{ fontSize: '0.84rem', padding: '6px 0', borderBottom: '1px dashed var(--border)', color: 'var(--text-dark)' }}>{c.name}<span style={{ color: 'var(--text-faint)' }}> × {c.quantity}</span></li>)}
                   </ul>
                 )}
-                <Link href="/cart" style={{ display: 'block', textAlign: 'center', padding: 11, borderRadius: 999, background: cart.length ? 'var(--saffron)' : 'var(--ivory-mid)', color: cart.length ? 'white' : 'var(--text-muted)', fontWeight: 700, fontSize: '0.86rem', textDecoration: 'none' }}>
-                  {cart.length ? 'Go to cart & checkout' : 'Open cart'}
+                <Link href="/cart" style={{ display: 'block', textAlign: 'center', padding: 11, borderRadius: 999, background: cartTotal ? 'var(--saffron)' : 'var(--ivory-mid)', color: cartTotal ? 'white' : 'var(--text-muted)', fontWeight: 700, fontSize: '0.86rem', textDecoration: 'none' }}>
+                  {cartTotal ? 'Go to cart & checkout' : 'Open cart'}
                 </Link>
               </div>
 

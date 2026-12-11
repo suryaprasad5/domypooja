@@ -9,6 +9,7 @@ const links = [
   { href: '/', label: 'Home', sa: 'मुख्यपुटम्' },
   { href: '/puja-services', label: 'Pooja Services', sa: 'पूजासेवाः' },
   { href: '/epuja', label: 'E-Pooja', sa: 'अन्तर्जालपूजाः' },
+  { href: '/shop', label: 'Pooja Bhandar', sa: 'पूजाभाण्डारः' },
   { href: '/about', label: 'About Us', sa: 'परिचयः' },
   { href: '/blog', label: 'Blog', sa: 'लेखाः' },
   { href: '/contact', label: 'Contact', sa: 'सम्पर्कः' },
@@ -130,9 +131,9 @@ export default function Navbar() {
       )}
 
       <style>{`
-        .nav-links-desktop { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); flex: 1 1 auto; max-width: 780px; margin: 0 auto; list-style: none; }
+        .nav-links-desktop { display: flex; justify-content: center; align-items: center; gap: clamp(0px, 0.4vw, 8px); flex: 1 1 auto; min-width: 0; margin: 0 auto; list-style: none; }
         .nav-links-desktop li { display: flex; justify-content: center; }
-        .nav-link { padding: 7px 10px; border-radius: 999px; font-size: clamp(0.8rem, 0.95vw, 0.88rem); font-weight: 500; white-space: nowrap; text-decoration: none; color: var(--text-body); transition: background .2s, color .2s, box-shadow .2s; display: inline-block; }
+        .nav-link { padding: 7px clamp(6px, 0.75vw, 12px); border-radius: 999px; font-size: clamp(0.8rem, 0.95vw, 0.88rem); font-weight: 500; white-space: nowrap; text-decoration: none; color: var(--text-body); transition: background .2s, color .2s, box-shadow .2s; display: inline-block; }
         .nav-link.active { color: var(--saffron-deep); background: var(--saffron-glow); }
         .nav-link:hover, .nav-link:focus-visible { color: var(--saffron-deep); background: var(--saffron-glow); box-shadow: inset 0 0 0 1px var(--border-warm); outline: none; }
         .nav-label { display: inline-grid; text-align: center; }
@@ -141,7 +142,7 @@ export default function Navbar() {
         .nav-link:hover .en, .nav-link:focus-visible .en { opacity: 0; transform: translateY(-5px); }
         .nav-link:hover .sa, .nav-link:focus-visible .sa { opacity: 1; transform: none; }
         @media (max-width: 1180px) { .nav-wa-btn .wa-label { display: none; } .nav-wa-btn { padding: 8px 11px !important; } }
-        @media (max-width: 1180px) {
+        @media (max-width: 1240px) {
           .nav-links-desktop { display: none !important; }
           .nav-hamburger { display: flex !important; }
         }

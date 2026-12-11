@@ -10,7 +10,7 @@ export async function GET() {
   try {
     const rows = (await sql()`
       select u.full_name as "fullName",
-             (select count(*)::int from cart_items c where c.user_id = u.id) as "cartCount"
+             (select coalesce(sum(case when c.item_type = 'product' then c.quantity else 1 end), 0)::int from cart_items c where c.user_id = u.id) as "cartCount"
       from users u where u.id = ${id}::uuid`) as unknown as { fullName: string; cartCount: number }[]
     const r = rows[0]
     if (!r) return NextResponse.json({ user: null, cartCount: 0 })

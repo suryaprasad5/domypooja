@@ -49,3 +49,33 @@ export function buildOrderMessage(o: WaOrder): string {
 export function orderWaUrl(o: WaOrder): string {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(buildOrderMessage(o))}`
 }
+
+export interface WaShopOrder {
+  orderNo: string; fullName: string; phone: string
+  items: { name: string; quantity: number; unitPrice: number }[]
+  subtotal: number
+  addressLine: string; area: string | null; city: string; state: string | null; pincode: string
+  notes: string | null
+}
+
+export function shopOrderWaUrl(o: WaShopOrder): string {
+  const inr = (n: number) => '₹' + n.toLocaleString('en-IN')
+  const lines = [
+    `🙏 *New Shop Order — ${o.orderNo}*`,
+    '',
+    `*Name:* ${o.fullName}`,
+    `*Phone:* ${o.phone}`,
+    '',
+    '*Items:*',
+    ...o.items.map(i => `• ${i.name} × ${i.quantity} — ${inr(i.unitPrice * i.quantity)}`),
+    '',
+    `*Total:* ${inr(o.subtotal)} (shipping to be confirmed)`,
+    '',
+    '*Deliver to:*',
+    [o.addressLine, o.area, o.city, o.state, o.pincode].filter(Boolean).join(', '),
+    ...(o.notes ? ['', `*Notes:* ${o.notes}`] : []),
+    '',
+    'Please confirm availability and share the payment details. Thank you!',
+  ]
+  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`
+}

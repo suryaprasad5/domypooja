@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     const items = (await sql()`
       select service_id as "serviceId", service_name as "serviceName",
              package_name as "packageName", price_range as "priceRange"
-      from cart_items where user_id = ${user.id}::uuid order by created_at`) as unknown as CartRow[]
+      from cart_items where user_id = ${user.id}::uuid and item_type = 'service' order by created_at`) as unknown as CartRow[]
     if (!items.length) return bad('Your cart is empty')
 
     const seq = (await sql()`select nextval('order_no_seq')::int as n`) as unknown as { n: number }[]
@@ -55,8 +55,8 @@ export async function POST(req: Request) {
                   ${language}, ${saamagri}, ${alankara}, ${muhurtam}, ${notes})`,
       txn`insert into order_items (order_id, service_id, service_name, package_name, price_range)
           select ${orderId}::uuid, service_id, service_name, package_name, price_range
-          from cart_items where user_id = ${user.id}::uuid`,
-      txn`delete from cart_items where user_id = ${user.id}::uuid`,
+          from cart_items where user_id = ${user.id}::uuid and item_type = 'service'`,
+      txn`delete from cart_items where user_id = ${user.id}::uuid and item_type = 'service'`,
     ])
 
     const whatsappUrl = orderWaUrl({
