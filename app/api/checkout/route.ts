@@ -46,9 +46,8 @@ export async function POST(req: Request) {
     const seq = (await sql()`select nextval('order_no_seq')::int as n`) as unknown as { n: number }[]
     const orderNo = `DMP-${istToday().replaceAll('-', '')}-${seq[0].n}`
     const orderId = randomUUID()
-    const firstTimeFree = muhurtam && !user.freeMuhurtamUsed
 
-    // One atomic transaction: create order, copy cart → order items, empty cart, mark free Muhurtam used.
+    // One atomic transaction: create order, copy cart → order items, empty cart,.
     await sql().transaction((txn) => [
       txn`insert into orders (id, order_no, user_id, ceremony_date, ceremony_time, venue_address, area, city, pincode,
                               language, saamagri_opted, alankara_opted, free_muhurtam_requested, notes)
@@ -58,13 +57,12 @@ export async function POST(req: Request) {
           select ${orderId}::uuid, service_id, service_name, package_name, price_range
           from cart_items where user_id = ${user.id}::uuid`,
       txn`delete from cart_items where user_id = ${user.id}::uuid`,
-      txn`update users set free_muhurtam_used = true where id = ${user.id}::uuid and ${firstTimeFree}::boolean`,
     ])
 
     const whatsappUrl = orderWaUrl({
       orderNo, fullName: user.fullName, phone: user.phone,
       items, ceremonyDate: date, ceremonyTime: slot, venueAddress: venue, area, pincode,
-      language, saamagri, alankara, muhurtam, firstTimeFree, notes,
+      language, saamagri, alankara, muhurtam, notes,
     })
     return NextResponse.json({ ok: true, orderNo, whatsappUrl })
   } catch (e) {

@@ -6,9 +6,9 @@ import { waLink, MOTTO } from '@/lib/config'
 import Brand from '@/components/shared/Brand'
 
 const links = [
-  { href: '/', label: 'Home', sa: 'मुख्यपृष्ठम्' },
+  { href: '/', label: 'Home', sa: 'मुख्यपुटम्' },
   { href: '/puja-services', label: 'Pooja Services', sa: 'पूजासेवाः' },
-  { href: '/epuja', label: 'E-Pooja', sa: 'अन्तर्जालपूजा' },
+  { href: '/epuja', label: 'E-Pooja', sa: 'अन्तर्जालपूजाः' },
   { href: '/about', label: 'About Us', sa: 'परिचयः' },
   { href: '/blog', label: 'Blog', sa: 'लेखाः' },
   { href: '/contact', label: 'Contact', sa: 'सम्पर्कः' },
@@ -63,10 +63,10 @@ export default function Navbar() {
       padding: '0 4%', gap: 20, boxShadow: scrolled ? '0 4px 30px rgba(249,115,22,0.1)' : 'none', transition: 'box-shadow 0.3s',
     }}>
       <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }}>
-        <div style={{ width: 42, height: 42, borderRadius: 12, background: 'linear-gradient(135deg, var(--saffron) 0%, var(--saffron-deep) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem', boxShadow: '0 4px 14px rgba(249,115,22,0.35)' }}>🕉</div>
+        <img src="/images/logo.png" alt="DoMyPooja logo" width={42} height={42} style={{ display:'block', objectFit:'contain' }} />
         <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
           <span style={{ fontSize: '1.55rem', lineHeight: 1 }}><Brand /></span>
-          <span lang="sa" title={`${MOTTO.roman} — ${MOTTO.en}`} style={{ fontFamily: 'var(--font-devan)', fontSize: '0.86rem', color: 'var(--saffron-deep)', marginTop: 3, whiteSpace: 'nowrap' }}>{MOTTO.sa}</span>
+          <span lang="sa" title={`${MOTTO.roman} — ${MOTTO.en}`} style={{ fontFamily: 'var(--font-devan-bold)', fontWeight: 700, fontSize: '0.86rem', color: 'var(--saffron-deep)', marginTop: 3, whiteSpace: 'nowrap' }}>{MOTTO.sa}</span>
         </span>
       </Link>
 

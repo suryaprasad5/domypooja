@@ -38,16 +38,16 @@ export default function Footer() {
       <div style={{ display:'grid', gridTemplateColumns:'2.2fr 1fr 1fr 1fr', gap:56, marginBottom:56 }} className="footer-grid">
         <div>
           <div style={{ fontFamily:'var(--font-display)', fontSize:'1.7rem', fontWeight:700, color:'white', marginBottom:4 }}>
-            <Brand tone="dark" />
+            <img src="/images/logo.png" alt="DoMyPooja logo" width={38} height={38} style={{ display:'inline-block', verticalAlign:'middle', marginRight:10, objectFit:'contain', background:'white', borderRadius:10, padding:3 }} /><Brand tone="dark" />
           </div>
-          <div lang="sa" title={MOTTO.en} style={{ fontFamily:'var(--font-devan)', fontSize:'1.12rem', color:'#FDBA74' }}>{MOTTO.sa}</div>
+          <div lang="sa" title={MOTTO.en} style={{ fontFamily:'var(--font-devan-bold)', fontWeight:700, fontSize:'1.12rem', color:'#FDBA74' }}>{MOTTO.sa}</div>
           <div style={{ fontSize:'0.72rem', color:'rgba(255,255,255,0.45)', marginBottom:14 }}>{MOTTO.roman} — {MOTTO.en}</div>
           <p style={{ fontSize:'0.85rem', lineHeight:1.75, marginBottom:16 }}>
             Bengaluru&apos;s trusted platform for sacred, hassle-free Pooja services. Verified Purohits/Pandits · Saamagri & Alankara arranged on request · Shodasha Samskaras, Homas & General Poojas.
           </p>
           {/* Free muhurtam highlight */}
           <div style={{ background:'rgba(249,115,22,0.15)', border:'1px solid rgba(249,115,22,0.3)', borderRadius:10, padding:'10px 14px', marginBottom:18, fontSize:'0.8rem', color:'#FED7AA', lineHeight:1.5 }}>
-            🎁 <strong>First-time users:</strong> Get your Muhurtam (Auspicious Day) selection absolutely FREE!
+            🎁 <strong>All users:</strong> Get your Muhurtam (Auspicious Day) selection absolutely FREE!
           </div>
           <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
             {[

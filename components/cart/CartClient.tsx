@@ -9,7 +9,7 @@ import { Q } from '@/data/quotes'
 import { Sa, SaName } from '@/components/shared/Sa'
 
 interface Item { serviceId: string; serviceName: string; packageName: string | null; priceRange: string | null }
-interface Defaults { addressLine: string; area: string; pincode: string; language: string; firstTime: boolean }
+interface Defaults { addressLine: string; area: string; pincode: string; language: string }
 
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
 
@@ -121,7 +121,7 @@ export default function CartClient({ initialItems, defaults }: { initialItems: I
 <Sa t={"Ceremony details"} tone="light" size="md" mb={4} />
             {error && <div style={errorBox} role="alert">{error}</div>}
 
-            {check('muhurtam', 'Help me fix the Muhurtam', defaults.firstTime ? '🎁 FREE for your first booking — we will suggest an auspicious day' : 'We will suggest an auspicious day')}
+            {check('muhurtam', 'Help me fix the Muhurtam', '🎁 FREE for all users — we will suggest an auspicious day')}
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <div>

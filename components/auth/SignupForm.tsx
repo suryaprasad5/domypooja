@@ -52,7 +52,7 @@ export default function SignupForm() {
   )
 
   return (
-    <AuthShell wide title="Create your account" subtitle="Takes a minute. Your first booking includes FREE Muhurtam (auspicious day) selection 🎁">
+    <AuthShell wide title="Create your account" subtitle="Takes a minute. Muhurtam (auspicious day) selection is FREE for all users 🎁">
       <form onSubmit={submit}>
         {error && <div style={errorBox} role="alert">{error}</div>}
 

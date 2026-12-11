@@ -15,7 +15,7 @@ export default async function CartPage() {
       initialItems={items}
       defaults={{
         addressLine: user.addressLine ?? '', area: user.area ?? '', pincode: user.pincode ?? '',
-        language: user.preferredLanguage, firstTime: !user.freeMuhurtamUsed,
+        language: user.preferredLanguage,
       }}
     />
   )

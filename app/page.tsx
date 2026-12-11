@@ -1,3 +1,4 @@
+export const revalidate = 86400
 import Hero from '@/components/home/Hero'
 import StatsBar from '@/components/home/StatsBar'
 import ServiceTypes from '@/components/home/ServiceTypes'

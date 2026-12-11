@@ -118,7 +118,7 @@ function FreeMuhurtamBadge() {
       width:'fit-content', lineHeight:1.4,
     }}>
       <span style={{ fontSize:'1.1rem' }}>🎁</span>
-      <span><strong>Users</strong> get Muhurtam (Auspicious Day) selection — <strong>FREE!</strong></span>
+      <span><strong>All users</strong> get Muhurtam (Auspicious Day) selection — <strong>FREE!</strong></span>
     </div>
   )
 }
@@ -138,7 +138,7 @@ function HeroHeading({ mobile }: { mobile?: boolean }) {
       <br />for{' '}
       <span style={{ color:'var(--teal)', fontStyle:'normal' }}>Sacred Ceremonies</span>
     </h1>
-    <Sa t="Book Verified Purohits for Sacred Ceremonies" size="md" mb={mobile ? 12 : 14} />
+    <Sa t="Book Verified Purohits for Sacred Ceremonies" bold size="md" mb={mobile ? 12 : 14} />
     </>
   )
 }
@@ -146,7 +146,7 @@ function HeroHeading({ mobile }: { mobile?: boolean }) {
 function HeroSub({ mobile }: { mobile?: boolean }) {
   return (
     <p style={{ fontSize: mobile ? '0.9rem' : '0.95rem',
-      color:'var(--text-muted)', lineHeight:1.65,
+      color:'var(--text-body, var(--text-dark))', fontWeight:700, lineHeight:1.65,
       maxWidth: mobile ? '100%' : 460,
       marginBottom: mobile ? 14 : 16 }}>
       Authentic Vedic rituals by verified Purohits/Pandits — Saamagri (including Alankara/Decoration) arranged if opted. Serving Bengaluru & surroundings.

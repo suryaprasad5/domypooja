@@ -63,7 +63,7 @@ export default function PujaServicesPage() {
         </p>
         {/* Free Muhurtam banner */}
         <div style={{ display:'inline-flex',alignItems:'center',gap:8,background:'rgba(255,255,255,0.12)',border:'1px solid rgba(255,255,255,0.25)',borderRadius:12,padding:'8px 20px',fontSize:'0.85rem',fontWeight:600,color:'#FDE68A',marginBottom:24 }}>
-          🎁 First-time users: Muhurtam selection FREE of cost
+          🎁 Free Muhurtam for all users — auspicious day selection at no cost
         </div>
         {/* Pricing note */}
         <div style={{ background:'rgba(249,115,22,0.15)',border:'1px solid rgba(249,115,22,0.3)',borderRadius:12,padding:'12px 20px',maxWidth:580,margin:'0 auto 28px',fontSize:'0.83rem',color:'rgba(255,255,255,0.85)',lineHeight:1.6 }}>

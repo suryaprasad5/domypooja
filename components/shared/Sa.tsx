@@ -8,11 +8,11 @@ const base: CSSProperties = { fontFamily: 'var(--font-devan)', textAlign: 'inher
 const key = (t: string) => t.replace(/&apos;/g, "'").replace(/&amp;/g, '&')
 
 /** Sanskrit line shown under a heading. */
-export function Sa({ t, tone = 'light', size = 'md', mb = 4 }: { t: string; tone?: Tone; size?: 'sm' | 'md' | 'lg'; mb?: number }) {
+export function Sa({ t, tone = 'light', size = 'md', mb = 4, bold = false }: { t: string; tone?: Tone; size?: 'sm' | 'md' | 'lg'; mb?: number; bold?: boolean }) {
   const text = TITLES[key(t)]
   if (!text) return null
   const fs = size === 'lg' ? 'clamp(1.2rem,2.3vw,1.55rem)' : size === 'md' ? 'clamp(1rem,1.8vw,1.2rem)' : '0.9rem'
-  return <div lang="sa" style={{ ...base, color: COLOR[tone], fontSize: fs, marginTop: 6, marginBottom: mb }}>{text}</div>
+  return <div lang="sa" style={{ ...base, ...(bold ? { fontFamily: 'var(--font-devan-bold)', fontWeight: 700 } : {}), color: COLOR[tone], fontSize: fs, marginTop: 6, marginBottom: mb }}>{text}</div>
 }
 
 /** Inline Sanskrit next to a small eyebrow label (inherits colour, no letter-spacing). */

@@ -14,8 +14,8 @@ export default function AuthShell({ title, subtitle, children, wide }: {
     }}>
       <div style={{ maxWidth: wide ? 760 : 460, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
-          <div style={{ fontFamily: 'var(--font-devan)', fontSize: '2.2rem', color: 'var(--saffron)' }}>ॐ</div>
-          <div lang="sa" title={MOTTO.en} style={{ fontFamily: 'var(--font-devan)', fontSize: '1.05rem', color: 'var(--saffron-deep)' }}>{MOTTO.sa}</div>
+          <img src="/images/logo.png" alt="DoMyPooja logo" width={64} height={64} style={{ display:'block', margin:'0 auto 8px', objectFit:'contain' }} />
+          <div lang="sa" title={MOTTO.en} style={{ fontFamily: 'var(--font-devan-bold)', fontWeight: 700, fontSize: '1.05rem', color: 'var(--saffron-deep)' }}>{MOTTO.sa}</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem,4vw,2.4rem)', fontWeight: 700, color: 'var(--text-dark)', margin: '8px 0 6px' }}>{title}</h1>
           <Sa t={title} size="lg" mb={6} />
           <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)' }}>{subtitle}</p>

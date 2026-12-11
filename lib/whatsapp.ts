@@ -15,7 +15,6 @@ export interface WaOrder {
   saamagri: boolean
   alankara: boolean
   muhurtam: boolean
-  firstTimeFree?: boolean
   notes?: string | null
 }
 
@@ -41,7 +40,7 @@ export function buildOrderMessage(o: WaOrder): string {
   )
   lines.push(`Saamagri: ${o.saamagri ? 'Yes' : 'No'}  |  Alankara/Decoration: ${o.alankara ? 'Yes' : 'No'}`)
   if (o.muhurtam) {
-    lines.push(`Muhurtam help: Yes${o.firstTimeFree ? ' (first booking — free)' : ''}`)
+    lines.push(`Muhurtam help: Yes (free)`)
   }
   if (o.notes) lines.push(`Notes: ${o.notes}`)
   return lines.join('\n')

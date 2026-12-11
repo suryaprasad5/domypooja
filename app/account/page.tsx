@@ -62,9 +62,9 @@ export default async function AccountPage() {
 
       <section style={{ padding: '28px 6% 80px', background: 'var(--ivory)' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-          {!user.freeMuhurtamUsed && (
+          {true && (
             <div style={{ background: 'linear-gradient(135deg,rgba(15,118,110,0.1),rgba(249,115,22,0.08))', border: '1px solid rgba(15,118,110,0.3)', borderRadius: 14, padding: '14px 18px', marginBottom: 22, fontSize: '0.9rem', color: '#0D5C55' }}>
-              🎁 <strong>Your first booking includes FREE Muhurtam (auspicious day) selection.</strong> Just tick “Help me fix the Muhurtam” at checkout.
+              🎁 <strong>Muhurtam (auspicious day) selection is FREE for all users.</strong> Just tick “Help me fix the Muhurtam” at checkout.
             </div>
           )}
 

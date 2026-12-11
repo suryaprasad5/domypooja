@@ -8,11 +8,11 @@ export const TITLES: Record<string, string> = {
   'Most Booked': 'बहुशः आरक्षितानि',
   'Featured Puja Services': 'विशिष्टाः पूजासेवाः',
   'Simple Process': 'सरला प्रक्रिया',
-  'How DoMyPooja Works': 'डूमायपूजा कथं कार्यं करोति',
+  'How DoMyPooja Works': 'डू माय पूजा कथं कार्यं करोति',
   'Service Area': 'सेवाक्षेत्रम्',
   'Serving Bengaluru & Surroundings': 'बेङ्गलूरुं परिसरं च सेवामहे',
   'Why Choose Us': 'अस्मान् किमर्थं चिनुयात्',
-  'The DoMyPooja Advantage': 'डूमायपूजायाः विशेषता',
+  'The DoMyPooja Advantage': 'डू माय पूजा विशेषता',
   'Sacred Calendar': 'पवित्रपञ्चाङ्गम्',
   'Upcoming Festivals & Events': 'आगामिनः उत्सवाः कार्यक्रमाश्च',
   'Customer Stories': 'भक्तानुभवाः',
@@ -25,19 +25,19 @@ export const TITLES: Record<string, string> = {
 
   // ── About ──
   'Our Story': 'अस्माकं कथा',
-  'About DoMyPooja': 'डूमायपूजा-परिचयः',
+  'About DoMyPooja': 'डू माय पूजा-परिचयः',
   'Our Mission': 'अस्माकं लक्ष्यम्',
   'Making Sacred Rituals Accessible to All': 'पवित्रानुष्ठानानि सर्वेभ्यः सुलभानि',
   'What We Stand For': 'अस्माकं मूल्यानि',
   'Our Core Values': 'अस्माकं मूलमूल्यानि',
   'Our Journey': 'अस्माकं यात्रा',
-  'The DoMyPooja Story': 'डूमायपूजायाः कथा',
+  'The DoMyPooja Story': 'डू माय पूजा कथा',
   'Team': 'दलम्',
   'Trusted by 85,000+ Indian Families': 'भारतीयकुटुम्बैः विश्वस्तम्',
 
   // ── Contact ──
   "We're Here to Help": 'साहाय्याय वयम् अत्र स्मः',
-  'Contact DoMyPooja': 'डूमायपूजा-सम्पर्कः',
+  'Contact DoMyPooja': 'डू माय पूजा-सम्पर्कः',
   'Send a Message': 'सन्देशं प्रेषयतु',
   'Get in Touch': 'सम्पर्कं कुर्वन्तु',
   'Contact Information': 'सम्पर्कसूचना',
@@ -61,7 +61,7 @@ export const TITLES: Record<string, string> = {
 
   // ── Blog ──
   'Vedic Knowledge Hub': 'वैदिकज्ञानकेन्द्रम्',
-  'DoMyPooja Blog': 'डूमायपूजा-लेखाः',
+  'DoMyPooja Blog': 'डू माय पूजा-लेखाः',
 
   // ── Account / cart / login ──
   'My Account': 'मम खातम्',
@@ -89,7 +89,7 @@ export const TITLES: Record<string, string> = {
   'Shodasha Samskaras': 'षोडशसंस्काराः',
   'Homas, Shantis & Remedies': 'होमाः शान्तयः परिहाराश्च',
   'General Poojas': 'सामान्यपूजाः',
-  'E-Pooja Online': 'अन्तर्जालपूजा',
+  'E-Pooja Online': 'अन्तर्जालपूजाः',
 }
 
 /** Category headings on the services page */
