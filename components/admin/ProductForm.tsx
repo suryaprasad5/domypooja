@@ -68,10 +68,10 @@ export default function ProductForm({ product, services }: { product: Product | 
 
   const shown = images.length ? images : [placeholderFor(f.category)]
   return (
-    <form onSubmit={save} style={{ ...card, display: 'grid', gap: 16, maxWidth: 760 }}>
+    <form onSubmit={save} style={{ ...card, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16, maxWidth: 760 }}>
       {error && <div style={errorBox} role="alert">{error}</div>}
       <div><label style={label} htmlFor="p-name">Product name *</label><input id="p-name" required minLength={2} maxLength={120} value={f.name} onChange={e => set('name', e.target.value)} style={input} /></div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(170px,100%),1fr))', gap: 12 }}>
         <div><label style={label} htmlFor="p-cat">Category *</label><select id="p-cat" value={f.category} onChange={e => set('category', e.target.value)} style={input}>{SHOP_CATEGORIES.map(c => <option key={c}>{c}</option>)}</select></div>
         <div><label style={label} htmlFor="p-price">Price (₹) *</label><input id="p-price" type="number" min={0} step={1} required value={f.price} onChange={e => set('price', e.target.value)} style={input} /></div>
         <div><label style={label} htmlFor="p-mrp">MRP (₹, optional)</label><input id="p-mrp" type="number" min={0} step={1} value={f.mrp} onChange={e => set('mrp', e.target.value)} style={input} /></div>
@@ -102,10 +102,10 @@ export default function ProductForm({ product, services }: { product: Product | 
             </div>
           ))}
         </div>
-        <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e => { upload(e.target.files); e.target.value = '' }} aria-label="Upload images" />
+        <input type="file" style={{ maxWidth: "100%" }} accept="image/jpeg,image/png,image/webp" multiple onChange={e => { upload(e.target.files); e.target.value = '' }} aria-label="Upload images" />
         {uploading && <span style={{ marginLeft: 10, fontSize: '0.84rem', color: 'var(--text-muted)' }}>Uploading…</span>}
         <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-          <input value={urlInput} onChange={e => setUrlInput(e.target.value)} placeholder="…or paste an image link (https://…)" style={{ ...input, flex: 1 }} aria-label="Image link" />
+          <input value={urlInput} onChange={e => setUrlInput(e.target.value)} placeholder="…or paste an image link (https://…)" style={{ ...input, flex: 1, minWidth: 0 }} aria-label="Image link" />
           <button type="button" style={btnGhost} onClick={() => { if (/^https:\/\/\S+$/.test(urlInput.trim())) { setImages(a => [...a.filter(u => !u.startsWith('/shop/ph-')), urlInput.trim()]); setUrlInput('') } else setError('Image links must start with https://') }}>Add</button>
         </div>
       </div>

@@ -30,7 +30,7 @@ export default function Advantage() {
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ width: 360, height: 360, borderRadius: '60% 40% 50% 50% / 50% 60% 40% 50%', background: 'linear-gradient(135deg,rgba(249,115,22,0.1),rgba(15,118,110,0.1))', border: '2px solid rgba(249,115,22,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
+          <div style={{ width: 'min(360px, 100%)', aspectRatio: '1 / 1', borderRadius: '60% 40% 50% 50% / 50% 60% 40% 50%', background: 'linear-gradient(135deg,rgba(249,115,22,0.1),rgba(15,118,110,0.1))', border: '2px solid rgba(249,115,22,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
             <span style={{ fontFamily: 'var(--font-devan)', fontSize: '6rem', color: 'var(--saffron)', opacity: 0.35 }}>ॐ</span>
             {[
               { top: '6%',  left: '-2%',  text: '🕉️ Samskaras' },

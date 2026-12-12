@@ -66,3 +66,16 @@ button { font-family: var(--font-body); }
 
 /* ── WhatsApp FAB ── */
 .wa-fab { animation: waPulse 2.5s ease-in-out infinite; }
+
+/* ── Mobile safety ── */
+/* Never let one wide element make the whole page scroll sideways on phones. */
+html, body { max-width: 100%; overflow-x: clip; }
+/* Grid/flex children may shrink below their content width instead of stretching the page. */
+.detail-layout > *, .cart-layout > *, .acc-layout > *, .prod-layout > *, .about-grid > *, .adv-grid > *, .featured-post > * { min-width: 0; }
+.impact-g > * { min-width: 0; }
+img, svg, video { max-width: 100%; }
+@media (max-width: 600px) {
+  .impact-g { gap: 12px !important; }
+  .impact-g > div { padding: 22px 12px !important; }
+  .impact-g > div > div:first-child { font-size: 1.8rem !important; overflow-wrap: anywhere; }
+}
