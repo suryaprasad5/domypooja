@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -6,8 +6,13 @@ import WhatsAppFab from '@/components/shared/WhatsAppFab'
 
 export const metadata: Metadata = {
   title: 'DoMyPooja — Book Verified Pandits for Sacred Ceremonies',
+  applicationName: 'DoMyPooja',
+  appleWebApp: { capable: true, title: 'DoMyPooja', statusBarStyle: 'default' },
+  icons: { icon: '/icon-192.png', apple: '/apple-touch-icon.png' },
   description: 'Book verified Pandits and Purohits for Puja, Homa & rituals across 30+ Indian cities. Complete samagri included. 85,000+ pujas performed.',
 }
+
+export const viewport: Viewport = { themeColor: '#F97316' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
