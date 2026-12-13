@@ -14,6 +14,7 @@ interface Row { productId: string; quantity: number; name: string; price: number
 export async function POST(req: Request) {
   const user = await getCurrentUser()
   if (!user) return bad('Please log in', 401)
+  if (!/^[6-9]\d{9}$/.test(user.phone)) return bad('Please add your mobile number in My Account before checkout', 400)
 
   let b: Record<string, unknown>
   try { b = await req.json() } catch { return bad('Invalid request') }

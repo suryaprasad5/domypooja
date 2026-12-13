@@ -102,10 +102,10 @@ export default function Footer() {
       </div>
 
       <div style={{ borderTop:'1px solid rgba(255,255,255,0.08)', paddingTop:28, display:'flex', alignItems:'center', justifyContent:'space-between', fontSize:'0.78rem', flexWrap:'wrap', gap:14 }}>
-        <div>Copyright © DoMyPooja.com 2026 — All Rights Reserved. Secure payments by Razorpay.</div>
+        <div>Copyright © DoMyPooja.com 2026 — All Rights Reserved. Secure online payments.</div>
         <div style={{ display:'flex', gap:20 }}>
-          {['Privacy Policy','Terms of Use','Cancellation & Refund'].map(t => (
-            <a key={t} href="#" style={{ color:'rgba(255,255,255,0.4)', textDecoration:'none' }}>{t}</a>
+          {[['/privacy-policy','Privacy Policy'],['/terms','Terms of Use'],['/cancellation-refund','Cancellation & Refund'],['/shipping-policy','Shipping']].map(([h,t]) => (
+            <Link key={h} href={h} style={{ color:'rgba(255,255,255,0.55)', textDecoration:'none' }}>{t}</Link>
           ))}
         </div>
       </div>

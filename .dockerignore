@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+android
+ios
+docs
+assets
+tsconfig.tsbuildinfo
+.env*

@@ -71,6 +71,11 @@ export default async function AccountPage() {
       <section style={{ padding: '28px 6% 80px', background: 'var(--ivory)' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
           <PushToggle />
+          {!/^[6-9]\d{9}$/.test(user.phone) && (
+            <div style={{ background: '#FFFBEB', border: '1px solid #FDE68A', color: '#92400E', borderRadius: 14, padding: '12px 16px', marginBottom: 18, fontSize: '0.88rem' }}>
+              📱 Please add your mobile number and address in <strong>My details</strong> below so the Purohit/Pandit or delivery team can reach you.
+            </div>
+          )}
           {true && (
             <div style={{ background: 'linear-gradient(135deg,rgba(15,118,110,0.1),rgba(249,115,22,0.08))', border: '1px solid rgba(15,118,110,0.3)', borderRadius: 14, padding: '14px 18px', marginBottom: 22, fontSize: '0.9rem', color: '#0D5C55' }}>
               🎁 <strong>Muhurtam (auspicious day) selection is FREE for all users.</strong> Just tick “Help me fix the Muhurtam” at checkout.

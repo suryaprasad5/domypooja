@@ -1,7 +1,9 @@
 import { SignJWT, jwtVerify } from 'jose'
 import { cookies } from 'next/headers'
 import { sql } from '@/lib/db'
+import { cache } from 'react'
 import { isUuid } from '@/lib/validate'
+import { CLERK_ON } from '@/lib/clerk-mode'
 
 const COOKIE = 'dmp_session'
 const MAX_AGE = 60 * 60 * 24 * 7 // 7 days
@@ -49,8 +51,38 @@ export async function destroySession() {
   jar.delete(COOKIE)
 }
 
-/** Verifies the cookie only (no database call). */
+/** Clerk mode: find (or create/link) the local users row for the signed-in Clerk user. */
+const clerkLocalUserId = cache(async (): Promise<string | null> => {
+  const { auth, currentUser } = await import('@clerk/nextjs/server')
+  const { userId } = await auth()
+  if (!userId) return null
+  const found = (await sql()`select id from users where clerk_user_id = ${userId}`) as unknown as { id: string }[]
+  if (found[0]) return found[0].id
+  const cu = await currentUser()
+  if (!cu) return null
+  const primary = cu.emailAddresses.find(e => e.id === cu.primaryEmailAddressId)
+  // Only a verified email may be linked to an existing account (stops account takeover, incl. admin).
+  if (!primary || primary.verification?.status !== 'verified') return null
+  const email = primary.emailAddress.toLowerCase()
+  const name = [cu.firstName, cu.lastName].filter(Boolean).join(' ') || email.split('@')[0]
+  const linked = (await sql()`
+    update users set clerk_user_id = ${userId}, last_login_at = now()
+    where lower(email) = ${email} and clerk_user_id is null
+    returning id`) as unknown as { id: string }[]
+  if (linked[0]) return linked[0].id
+  const created = (await sql()`
+    insert into users (full_name, email, phone, password_hash, clerk_user_id, last_login_at)
+    values (${name}, ${email}, '', '!', ${userId}, now())
+    on conflict do nothing
+    returning id`) as unknown as { id: string }[]
+  if (created[0]) return created[0].id
+  const again = (await sql()`select id from users where clerk_user_id = ${userId}`) as unknown as { id: string }[]
+  return again[0]?.id ?? null
+})
+
+/** Returns the signed-in user's id (Clerk session or built-in cookie). */
 export async function getSessionUserId(): Promise<string | null> {
+  if (CLERK_ON) return clerkLocalUserId()
   const jar = await cookies()
   const token = jar.get(COOKIE)?.value
   if (!token) return null

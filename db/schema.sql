@@ -146,3 +146,7 @@ create table if not exists push_tokens (
   updated_at  timestamptz not null default now()
 );
 create index if not exists push_tokens_user_idx on push_tokens (user_id);
+
+-- Clerk sign-in: link local users to Clerk accounts
+alter table users add column if not exists clerk_user_id text;
+create unique index if not exists users_clerk_user_id_key on users (clerk_user_id) where clerk_user_id is not null;
