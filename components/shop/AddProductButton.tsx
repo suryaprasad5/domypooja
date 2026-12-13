@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import { addProductToCart } from '@/lib/cart-client'
+import { haptic } from '@/lib/native'
 
 export default function AddProductButton({ productId, stock, big = false, quantity = 1 }: { productId: string; stock: number; big?: boolean; quantity?: number }) {
   const router = useRouter()
@@ -20,6 +21,7 @@ export default function AddProductButton({ productId, stock, big = false, quanti
     const r = await addProductToCart(productId, quantity)
     if (r.needsLogin) { router.push(`/login?next=${encodeURIComponent(pathname)}`); return }
     if (!r.ok) { setState('error'); setMsg(r.error || 'Try again'); return }
+    haptic('success')
     setState('added'); setTimeout(() => setState('idle'), 2200)
   }
 

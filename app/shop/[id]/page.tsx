@@ -1,3 +1,4 @@
+import ShareButton from '@/components/shared/ShareButton'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getProduct, listProducts, inr, placeholderFor } from '@/lib/shop'
@@ -34,6 +35,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <div>
             <div style={{ fontSize: '0.74rem', color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>{p.category}</div>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem,3.5vw,2.6rem)', fontWeight: 700, color: 'var(--text-dark)', lineHeight: 1.15, margin: '4px 0 14px' }}>{p.name}</h1>
+            <div style={{ marginBottom: 12 }}><ShareButton title={p.name} text={`${p.name} on DoMyPooja Pooja Bhandar`} /></div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 6 }}>
               <strong style={{ fontSize: '1.9rem', color: 'var(--text-dark)' }}>{inr(p.price)}</strong>
               {off > 0 && p.mrp && <><span style={{ color: 'var(--text-faint)', textDecoration: 'line-through' }}>{inr(p.mrp)}</span><span style={{ color: 'var(--teal)', fontWeight: 700, fontSize: '0.9rem' }}>{off}% off</span></>}

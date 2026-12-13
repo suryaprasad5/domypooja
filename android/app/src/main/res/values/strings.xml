@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DoMyPooja</string>
+    <string name="title_activity_main">DoMyPooja</string>
+    <string name="package_name">com.domypooja.app</string>
+    <string name="custom_url_scheme">com.domypooja.app</string>
+</resources>

@@ -9,6 +9,8 @@ import { getShopOrders, getCartProducts, inr, SHOP_STATUS_LABEL } from '@/lib/sh
 import { waLink } from '@/lib/config'
 import OrderCard from '@/components/account/OrderCard'
 import ProfileCard from '@/components/account/ProfileCard'
+import PushToggle from '@/components/account/PushToggle'
+import DeleteAccount from '@/components/account/DeleteAccount'
 import LogoutButton from '@/components/account/LogoutButton'
 import AddToCartButton from '@/components/cart/AddToCartButton'
 import SanskritQuote from '@/components/shared/SanskritQuote'
@@ -68,6 +70,7 @@ export default async function AccountPage() {
 
       <section style={{ padding: '28px 6% 80px', background: 'var(--ivory)' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
+          <PushToggle />
           {true && (
             <div style={{ background: 'linear-gradient(135deg,rgba(15,118,110,0.1),rgba(249,115,22,0.08))', border: '1px solid rgba(15,118,110,0.3)', borderRadius: 14, padding: '14px 18px', marginBottom: 22, fontSize: '0.9rem', color: '#0D5C55' }}>
               🎁 <strong>Muhurtam (auspicious day) selection is FREE for all users.</strong> Just tick “Help me fix the Muhurtam” at checkout.
@@ -180,6 +183,7 @@ export default async function AccountPage() {
               </div>
             </aside>
           </div>
+          <DeleteAccount />
         </div>
       </section>
       <style>{`@media(max-width:960px){.acc-layout{grid-template-columns:1fr!important}}@media(max-width:640px){.acc-stats{grid-template-columns:1fr 1fr!important}}`}</style>

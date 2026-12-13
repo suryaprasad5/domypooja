@@ -136,3 +136,13 @@ create table if not exists shop_order_items (
   image        text
 );
 create index if not exists shop_order_items_idx on shop_order_items (order_id);
+
+-- Mobile app push notification tokens (Capacitor)
+create table if not exists push_tokens (
+  token       text primary key,
+  user_id     uuid not null references users(id) on delete cascade,
+  platform    text not null check (platform in ('ios','android')),
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+create index if not exists push_tokens_user_idx on push_tokens (user_id);
