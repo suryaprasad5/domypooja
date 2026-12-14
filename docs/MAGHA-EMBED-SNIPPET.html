@@ -1,0 +1,25 @@
+<!-- Paste into each of free-tool-1.html, free-tool-2.html, free-tool-3.html on maghaastrology.com (inside <head>).
+     It hides the site header/menu/footer when the page is opened inside DoMyPooja with ?embed=1,
+     and tells the parent page how tall it is so the frame fits. Adjust selectors to match your HTML. -->
+<script>
+(function () {
+  if (!/[?&]embed=1/.test(location.search)) return;
+  document.documentElement.classList.add('embed');
+  function send() {
+    var h = Math.ceil(document.documentElement.scrollHeight);
+    parent.postMessage({ magha_embed_height: h }, 'https://domypooja.vercel.app'); // add your final domain too
+    parent.postMessage({ magha_embed_height: h }, 'https://www.domypooja.com');
+    parent.postMessage({ magha_embed_height: h }, 'https://domypooja.com');
+  }
+  window.addEventListener('load', send);
+  new ResizeObserver(send).observe(document.documentElement);
+})();
+</script>
+<style>
+  .embed header, .embed nav, .embed footer { display: none !important; }
+  .embed body { margin: 0; padding: 12px; }
+</style>
+
+<!-- Also make sure the Magha site allows framing by DoMyPooja. If your host sends X-Frame-Options: DENY/SAMEORIGIN,
+     replace it with:  Content-Security-Policy: frame-ancestors 'self' https://domypooja.vercel.app https://domypooja.com https://www.domypooja.com
+     (Many simple hosts send neither header, in which case nothing is needed.) -->
