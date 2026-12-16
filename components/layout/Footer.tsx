@@ -21,7 +21,7 @@ const quickLinks = [
   { href:'/puja-services?filter=samskaras', label:'Shodasha Samskaras' },
   { href:'/epuja',          label:'E-Pooja Online' },
   { href:'/shop',          label:'Pooja Bhandar' },
-  { href:'/free-tools',     label:'Free Astrology Tools' },
+  { href:'/free-tools',     label:'Free Tools' },
   { href:'/blog',           label:'Blog & Articles' },
   { href:'/contact',        label:'Contact Us' },
   { href:'/account',        label:'My Account / Login' },

@@ -25,7 +25,7 @@ export default function StatsBar() {
       </div>
       <style>{`
         @media(max-width:900px){.stats-bar{flex-wrap:wrap}.stats-bar>div{border-right:none!important;border-bottom:1px solid var(--border);min-width:50%}}
-        @media(max-width:480px){.stats-bar>div{min-width:100%}}
+        @media(max-width:480px){.stats-bar>div{padding:16px 8px!important}.stats-bar>div:last-child{min-width:100%;border-bottom:none!important}.stats-bar>div>div:first-child{font-size:1.25rem!important}}
       `}</style>
     </div>
   )

@@ -10,12 +10,6 @@ const YagnaKunda = dynamic(() => import('./YagnaKunda'), { ssr: false })
 const PUJAS = ['Satyanarayan Pooja','Griha Pravesh Pooja','Maha Ganapati Homa','Rudrabhishek Pooja','Marriage','Namakaran','Navaratri Durga Pooja','Office / Business Pooja','Maha Mrityunjaya Homa','Vastu Shanti Pooja','Subscribe for Office Pooja']
 const CITIES = ['Bengaluru']
 
-const STATS = [
-  { num: 'Thousands',  label: 'Poojas Performed' },
-  { num: 'Verified',   label: 'Purohits/Pandits' },
-  { num: 'Bengaluru',  label: '& Surroundings' },
-  { num: '139+',       label: 'Vedic Services' },
-]
 
 export default function Hero() {
   const [puja, setPuja] = useState('')
@@ -45,7 +39,6 @@ export default function Hero() {
           <HeroSub />
           <FreeMuhurtamBadge />
           <HeroSearch puja={puja} city={city} setPuja={setPuja} setCity={setCity} onBook={handleBook} />
-          <HeroStats />
         </div>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', padding:'0 4% 0 0', height:'100%', position:'relative', zIndex:2, animation:'fadeUp 1s 0.2s ease both' }}>
           <YagnaKunda />
@@ -71,7 +64,6 @@ export default function Hero() {
           <HeroSub mobile />
           <FreeMuhurtamBadge />
           <HeroSearch puja={puja} city={city} setPuja={setPuja} setCity={setCity} onBook={handleBook} mobile />
-          <HeroStats mobile />
         </div>
       </section>
 
@@ -208,29 +200,6 @@ function HeroSearch({ puja, city, setPuja, setCity, onBook, mobile }: {
           <span lang="sa" style={{ fontFamily:'var(--font-devan)', fontSize:'0.68rem', fontWeight:500, opacity:0.95 }}>{TITLES['Book Now']}</span>
         </span>
       </button>
-    </div>
-  )
-}
-
-function HeroStats({ mobile }: { mobile?: boolean }) {
-  const STATS = [
-    { num:'Thousands', label:'Poojas Performed' },
-    { num:'Verified',  label:'Purohits/Pandits' },
-    { num:'Bengaluru', label:'& Surroundings' },
-    { num:'139+',      label:'Vedic Services' },
-  ]
-  return (
-    <div style={{ display:'grid', gridTemplateColumns: mobile ? 'repeat(2, minmax(0, 1fr))' : '1fr 1fr 1fr 1fr', gap: mobile ? '16px 12px' : 24 }}>
-      {STATS.map(s => (
-        <div key={s.label}>
-          <div style={{
-            fontFamily:'var(--font-display)',
-            fontSize: mobile ? 'clamp(1.1rem,5vw,1.5rem)' : 'clamp(1.2rem,1.8vw,1.6rem)',
-            fontWeight:700, color:'var(--saffron)', lineHeight:1,
-          }}>{s.num}</div>
-          <div style={{ fontSize:'0.65rem', color:'var(--text-faint)', fontWeight:600, marginTop:3, letterSpacing:'0.3px', lineHeight:1.3 }}>{s.label}</div>
-        </div>
-      ))}
     </div>
   )
 }

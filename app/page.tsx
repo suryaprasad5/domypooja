@@ -9,6 +9,7 @@ import Advantage from '@/components/home/Advantage'
 import Events from '@/components/home/Events'
 import Testimonials from '@/components/home/Testimonials'
 import BlogPreview from '@/components/home/BlogPreview'
+import FreeToolsCta from '@/components/home/FreeToolsCta'
 import InstallApp from '@/components/shared/InstallApp'
 import PanditCta from '@/components/home/PanditCta'
 import RevealOnScroll from '@/components/shared/RevealOnScroll'
@@ -24,6 +25,7 @@ export default function HomePage() {
       <RevealOnScroll><ServiceTypes /></RevealOnScroll>
       <ShlokaBand quote={Q.satyam} />
       <RevealOnScroll><FeaturedPujas /></RevealOnScroll>
+      <FreeToolsCta />
       <HowItWorks />
       <RevealOnScroll><Cities /></RevealOnScroll>
       <RevealOnScroll><Advantage /></RevealOnScroll>
