@@ -2,7 +2,7 @@ const STATS = [
   { num: 'Thousands of', sub: 'Poojas Performed' },
   { num: 'Verified',     sub: 'Well Trained Purohits & Pandits' },
   { num: 'In & Around',  sub: 'Bengaluru' },
-  { num: '118+',         sub: 'Vedic Services Available' },
+  { num: '139+',         sub: 'Vedic Services Available' },
   { num: '4.9★',        sub: 'Average Customer Rating' },
 ]
 export default function StatsBar() {

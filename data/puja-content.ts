@@ -1055,7 +1055,7 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
   "about": [
    "Sathabhishekam is the set of poojas and rituals performed for the couple when the 81st year starts or when the 80th year gets completed. Generally, the couple's children or in-laws, younger siblings, or relatives organize this 80th birthday pooja. This pooja is considered one of the most significant poojas in our Hindu Traditions.",
    "Sathabhishekam is a ceremony that is celebrated when the man completes the age of 80. It is also known as Sahasrachandra Darsana Shanti as the man would have seen 1000 full moons in his lifetime This age is of great importance as by this time one has fulfilled his commitment towards home, family, and seeking their blessings during those occasions is auspicious. It is celebrated after the 80th year and entering the 81st year.",
-   "This ceremony is performed by doing different homa like Ayusha Homa, Mrityunjaya Homa, Navagraha Homa that makes the couple happy and healthy"
+   "This ceremony is performed by doing different homa like Ayusha Homa, Mrityunjaya Homa, Navagraha Homa that makes the couple happy and healthy."
   ],
   "sections": [
    {
@@ -6767,7 +6767,7 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
   "about": [
    "Punyahavachanam is performed on the 11th day after childbirth, puberty or post kariyam. This ceremony is performed for purifying the house and the members in the home.",
    "Punyahavachanam involves cleansing the house; purifying it by performing Ganapathy pooja, Kalasha pooja, and Chanting the mantras to invoke the power in the water. This purified water is sprinkled especially on babies, parents, and everyone in the house.",
-   "Prokshanam is done on all parts of the house. Generally, it is done in a person's house after the occurrence of events like childbirth, puberty, post kariyam, etc"
+   "Prokshanam is done on all parts of the house. Generally, it is done in a person's house after the occurrence of events like childbirth, puberty, post kariyam, etc."
   ],
   "sections": [
    {

@@ -14,7 +14,7 @@ const STATS = [
   { num: 'Thousands',  label: 'Poojas Performed' },
   { num: 'Verified',   label: 'Purohits/Pandits' },
   { num: 'Bengaluru',  label: '& Surroundings' },
-  { num: '118+',       label: 'Vedic Services' },
+  { num: '139+',       label: 'Vedic Services' },
 ]
 
 export default function Hero() {
@@ -217,10 +217,10 @@ function HeroStats({ mobile }: { mobile?: boolean }) {
     { num:'Thousands', label:'Poojas Performed' },
     { num:'Verified',  label:'Purohits/Pandits' },
     { num:'Bengaluru', label:'& Surroundings' },
-    { num:'118+',      label:'Vedic Services' },
+    { num:'139+',      label:'Vedic Services' },
   ]
   return (
-    <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr 1fr', gap: mobile ? '12px 8px' : 24 }}>
+    <div style={{ display:'grid', gridTemplateColumns: mobile ? 'repeat(2, minmax(0, 1fr))' : '1fr 1fr 1fr 1fr', gap: mobile ? '16px 12px' : 24 }}>
       {STATS.map(s => (
         <div key={s.label}>
           <div style={{

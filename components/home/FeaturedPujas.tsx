@@ -52,7 +52,7 @@ export default function FeaturedPujas() {
       </div>
       <div style={{ textAlign:'center',marginTop:52 }}>
         <Link href="/puja-services" style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'16px 38px',borderRadius:'999px',background:'linear-gradient(135deg,var(--saffron),var(--saffron-deep,#C2540A))',color:'white',fontWeight:600,fontSize:'1rem',textDecoration:'none',boxShadow:'0 6px 22px rgba(249,115,22,0.35)' }}>
-          View All 118+ Pooja Services →
+          View All 139+ Pooja Services →
         </Link>
       </div>
       <style>{`.puja-card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(249,115,22,0.18);border-color:var(--border-warm)!important}`}</style>
