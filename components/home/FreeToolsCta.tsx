@@ -15,7 +15,7 @@ export default function FreeToolsCta() {
             Check your Taarabala, Chandrabala &amp; Gurubala
           </h2>
           <p style={{ fontSize: '0.92rem', lineHeight: 1.65, opacity: 0.92, margin: '8px 0 0' }}>
-            Is the day favourable for you? Pick your Nakshatra and Rashi and know in seconds, before you plan your pooja.
+            Is the day favourable for you? Know in seconds, plus Panchaka and Kuja Dosha checks, before you plan your pooja.
           </p>
         </div>
         <Link href="/free-tools" style={{

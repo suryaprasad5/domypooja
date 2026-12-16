@@ -69,3 +69,42 @@ export function gurubala(natal: number, guru: number): { good: boolean; count: n
   const count = houseFrom(natal, guru)
   return { good: GURU_GOOD.includes(count), count }
 }
+
+export const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const
+
+/** Panchaka (as per the original calculator): Dhanishta–Revati on Sunday, Tuesday or Friday. */
+export function panchaka(day: number, nakshatra: number): boolean {
+  return nakshatra >= 22 && [0, 2, 5].includes(day)
+}
+
+export const GENDERS = ['Male', 'Female'] as const
+
+const KUJA_HOUSES = [1, 2, 4, 5, 7, 8, 12]
+const MALE_EXTRA = [2, 7, 8]
+const FEMALE_EXTRA = [4, 8, 12]
+// Nakshatra indexes: Ashwini, Mrigashira, Punarvasu, Pushya, Ashlesha, Uttara Phalguni, Swati, Anuradha,
+// Purva Ashadha, Uttara Ashadha, Shravana, Uttara Bhadrapada, Revati
+const KUJA_EXCEPTION_NAKSHATRAS = [0, 4, 6, 7, 8, 11, 14, 16, 19, 20, 21, 25, 26]
+
+function dist(from: number, to: number) { const d = (to - from + 12) % 12; return d === 0 ? 12 : d }
+
+/** Kuja Dosha points. All rashis are 1–12 (Mesha = 1), nakshatra is 0–26. */
+export function kujaDosha(lagna: number, chandra: number, shukra: number, kuja: number, gender: 'Male' | 'Female', nakshatra: number): { points: number; reason: string } {
+  let pts = 0
+  let reason = ''
+  const extra = (d: number) => (gender === 'Male' && MALE_EXTRA.includes(d)) || (gender === 'Female' && FEMALE_EXTRA.includes(d)) ? 0.5 : 0
+  const l = dist(lagna, kuja)
+  if (KUJA_HOUSES.includes(l)) pts += 2 + extra(l)
+  const c = dist(chandra, kuja)
+  if (KUJA_HOUSES.includes(c)) pts += 1 + extra(c)
+  const s = dist(shukra, kuja)
+  if (KUJA_HOUSES.includes(s)) pts += 1 + extra(s)
+
+  if (KUJA_EXCEPTION_NAKSHATRAS.includes(nakshatra)) { pts = 0; reason = 'Kuja Dosha canceled due to exception Nakshatra.' }
+  else if (chandra === 5 || chandra === 11) { pts = 0; reason = 'Kuja Dosha canceled due to Chandra Rashi being Simha or Kumbha.' }
+  else if (lagna === 4 || lagna === 5) { pts = 0; reason = 'Kuja Dosha canceled due to Lagna being Karka or Simha.' }
+  else if (lagna === 9 || lagna === 12) { pts = pts / 2; reason = 'Kuja Dosha reduced by 50% due to Lagna being Dhanu or Meena.' }
+  else if (lagna === 10 || lagna === 11) { pts = pts * 0.25; reason = 'Kuja Dosha reduced by 75% due to Lagna being Makara or Kumbha.' }
+  else if (lagna === 1 || lagna === 8) { pts = pts * 0.75; reason = 'Kuja Dosha reduced by 25% due to Lagna being Mesha or Vrischika.' }
+  return { points: pts, reason }
+}

@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { NAKSHATRAS, RASHIS, taarabala, chandrabala, gurubala } from '@/lib/bala'
+import { NAKSHATRAS, RASHIS, DAYS, GENDERS, taarabala, chandrabala, gurubala, panchaka, kujaDosha } from '@/lib/bala'
 
 type Out = { good: boolean; title: string; detail?: string } | null
 
@@ -57,6 +57,9 @@ export default function BalaCalculators() {
   const [n, setN] = useState(0), [t, setT] = useState(0), [tOut, setTOut] = useState<Out>(null)
   const [r1, setR1] = useState(0), [m, setM] = useState(0), [cOut, setCOut] = useState<Out>(null)
   const [r2, setR2] = useState(0), [g, setG] = useState(0), [gOut, setGOut] = useState<Out>(null)
+  const [pd, setPd] = useState(0), [pn, setPn] = useState(0), [pOut, setPOut] = useState<Out>(null)
+  const [kf, setKf] = useState({ lagna: '', nak: '', chandra: '', shukra: '', kuja: '', gender: '' })
+  const [kOut, setKOut] = useState<Out | 'missing'>(null)
 
   useEffect(() => { setDate(todayIST()) }, [])
   useEffect(() => {
@@ -68,7 +71,8 @@ export default function BalaCalculators() {
       if (!live) return
       const k = skyAtSunrise(y, mo, d)
       setT(k.nakshatra); setM(k.moonRashi); setG(k.guruRashi)
-      setTOut(null); setCOut(null); setGOut(null)
+      setPn(k.nakshatra); setPd(new Date(Date.UTC(y, mo - 1, d)).getUTCDay())
+      setTOut(null); setCOut(null); setGOut(null); setPOut(null)
       setSky({
         nak: NAKSHATRAS[k.nakshatra], moon: RASHIS[k.moonRashi], guru: RASHIS[k.guruRashi],
         time: k.when.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }),
@@ -146,6 +150,51 @@ export default function BalaCalculators() {
           setGOut({ good: b.good, title: `Gurubala: ${b.good ? 'Yes (favourable)' : 'No (not favourable)'}`, detail: `Jupiter is in the ${ord(b.count)} from your Rashi.` })
         }}>Calculate Gurubala</button>
         <Result out={gOut} />
+      </section>
+
+      {/* Panchaka */}
+      <section style={card} aria-labelledby="panchaka">
+        <h2 id="panchaka" style={h2}>Panchaka Calculator</h2>
+        <Meaning>
+          <p><strong>Panchaka</strong> refers to a group of five inauspicious combinations based on the day and the nakshatra. It is considered during auspicious events to avoid obstacles.</p>
+          <p style={{ marginTop: 8 }}><strong>How to use:</strong> the day and Nakshatra are filled in from &ldquo;Sky for the day&rdquo; above; you can change them.</p>
+        </Meaning>
+        <label htmlFor="p-d" style={label}>Day</label>
+        <select id="p-d" style={select} value={pd} onChange={e => setPd(+e.target.value)}><Opts list={DAYS} /></select>
+        <label htmlFor="p-n" style={label}>Nakshatra</label>
+        <select id="p-n" style={select} value={pn} onChange={e => setPn(+e.target.value)}><Opts list={NAKSHATRAS} /></select>
+        <button type="button" style={btn} onClick={() => {
+          const bad = panchaka(pd, pn)
+          setPOut({ good: !bad, title: bad ? 'The selected combination of day and nakshatra falls under Panchaka. It is considered inauspicious.' : 'The selected combination does not fall under Panchaka.' })
+        }}>Check Panchaka</button>
+        <Result out={pOut} />
+      </section>
+
+      {/* Kuja Dosha */}
+      <section style={card} aria-labelledby="kuja">
+        <h2 id="kuja" style={h2}>Kuja Dosha Calculator</h2>
+        <form noValidate onSubmit={e => {
+          e.preventDefault()
+          if (Object.values(kf).some(v => v === '')) { setKOut('missing'); return }
+          const r = kujaDosha(+kf.lagna, +kf.chandra, +kf.shukra, +kf.kuja, kf.gender as 'Male' | 'Female', +kf.nak)
+          setKOut({ good: r.points === 0, title: `Kuja Dosha Points: ${r.points.toFixed(2)}`, detail: r.reason || undefined })
+        }}>
+          {([
+            ['lagna', 'Birth time Lagna (Rashi)', RASHIS], ['nak', 'Your Nakshatra', NAKSHATRAS], ['chandra', 'Chandra house (Rashi)', RASHIS],
+            ['shukra', 'Shukra house (Rashi)', RASHIS], ['kuja', 'Kuja house (Rashi)', RASHIS], ['gender', 'Gender', GENDERS],
+          ] as const).map(([key, text, list]) => (
+            <div key={key}>
+              <label htmlFor={`k-${key}`} style={label}>{text}</label>
+              <select id={`k-${key}`} style={select} value={kf[key]} onChange={e => { setKf({ ...kf, [key]: e.target.value }); setKOut(null) }}>
+                <option value="">Select</option>
+                {list.map((n, i) => <option key={n} value={key === 'gender' ? n : key === 'nak' ? i : i + 1}>{n}</option>)}
+              </select>
+            </div>
+          ))}
+          <button type="submit" style={btn}>Calculate Kuja Dosha</button>
+        </form>
+        {kOut === 'missing' ? <p role="alert" style={{ color: '#7F1D1D', fontWeight: 600, marginTop: 14 }}>Please select all the fields.</p> : <Result out={kOut} />}
+        <p style={note}>Indicative only. For marriage matching, please consult your Purohit/Pandit.</p>
       </section>
     </div>
   )
