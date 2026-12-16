@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <script dangerouslySetInnerHTML={{ __html: "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__dmpInstall=e;window.dispatchEvent(new Event('dmp:install-ready'))})" }} />
         <NativeInit />
         <Navbar />
         <main>{children}</main>

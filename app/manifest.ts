@@ -5,6 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'DoMyPooja — Book Pandits & Pooja Bhandar',
     short_name: 'DoMyPooja',
     description: 'Book verified Purohits/Pandits in Bengaluru and shop pooja items.',
+    id: '/',
     start_url: '/',
     scope: '/',
     display: 'standalone',
