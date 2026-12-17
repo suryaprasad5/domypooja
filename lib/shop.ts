@@ -1,7 +1,7 @@
 import { sql } from '@/lib/db'
 
 export const SHOP_CATEGORIES = [
-  'Pooja Kits', 'Agarbatti', 'Dhoop & Cones', 'Yantras', 'Rudraksha',
+  'Pooja Essentials', 'Homa Samagri', 'Pooja Kits', 'Agarbatti', 'Dhoop & Cones', 'Yantras', 'Rudraksha',
   'Bracelets', 'Neck Chains', 'Crystals', 'Diyas & Lamps',
 ] as const
 
@@ -103,4 +103,11 @@ export async function getCartProducts(userId: string) {
 export interface CartProduct {
   productId: string; quantity: number; name: string; price: number; mrp: number | null
   stock: number; active: boolean; category: string; image: string
+}
+
+/** Categories that currently have at least one active product, in SHOP_CATEGORIES order. */
+export async function activeCategories(): Promise<string[]> {
+  const rows = (await sql()`select distinct category from products where active`) as unknown as { category: string }[]
+  const have = new Set(rows.map(r => r.category))
+  return SHOP_CATEGORIES.filter(c => have.has(c))
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { listProducts, SHOP_CATEGORIES, type SortKey } from '@/lib/shop'
+import { listProducts, activeCategories, SHOP_CATEGORIES, type SortKey } from '@/lib/shop'
 import ProductCard from '@/components/shop/ProductCard'
 import { Sa } from '@/components/shared/Sa'
 
@@ -18,7 +18,8 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   const q = (sp.q ?? '').slice(0, 60)
   let products: Awaited<ReturnType<typeof listProducts>> = []
   let failed = false
-  try { products = await listProducts({ category: cat, q, sort }) } catch { failed = true }
+  let cats: string[] = [...SHOP_CATEGORIES]
+  try { [products, cats] = await Promise.all([listProducts({ category: cat, q, sort }), activeCategories()]) } catch { failed = true }
 
   const href = (o: { cat?: string; sort?: string; q?: string }) => {
     const p = new URLSearchParams()
@@ -48,7 +49,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         <div style={{ maxWidth: 1240, margin: '0 auto' }}>
           <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 10 }}>
             <Link href={href({ cat: 'all' })} style={chip(cat === 'all')}>All</Link>
-            {SHOP_CATEGORIES.map(c => <Link key={c} href={href({ cat: c })} style={chip(cat === c)}>{c}</Link>)}
+            {cats.map(c => <Link key={c} href={href({ cat: c })} style={chip(cat === c)}>{c}</Link>)}
           </div>
           <form action="/shop" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', margin: '14px 0 22px', alignItems: 'center' }}>
             {cat !== 'all' && <input type="hidden" name="cat" value={cat} />}
