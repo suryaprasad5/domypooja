@@ -19,8 +19,8 @@ app/
   blog/page.tsx         → Blog
   contact/page.tsx      → Contact + FAQ
   epuja/page.tsx        → E-Puja for NRIs
-  puja-services/page.tsx → All 118 services (filter + search)
-  puja/[id]/page.tsx    → Individual puja detail (118 SSG pages)
+  puja-services/page.tsx → All 139 services (filter + search)
+  puja/[id]/page.tsx    → Individual puja detail (139 SSG pages)
 
 components/
   layout/  → Navbar, Footer
@@ -29,7 +29,7 @@ components/
   shared/  → RevealOnScroll, WhatsAppFab
 
 data/
-  services.ts → All 118 Harivara puja services with prices
+  services.ts → All 139 puja services (no prices; quotation on request)
 
 public/images/
   yagna-kunda.png → Rotating hero image

@@ -3,7 +3,7 @@ import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
 import { Sa, SaInline } from '@/components/shared/Sa'
 const HOW = [
-  { icon:'📋', title:'1. Choose Your Puja', desc:'Select from 50+ E-Puja services. Choose your preferred date and time based on your timezone.' },
+  { icon:'📋', title:'1. Choose Your Puja', desc:'Tell us which pooja you want performed online. Choose your preferred date and time based on your timezone.' },
   { icon:'📹', title:'2. Join the Live Stream', desc:'At the scheduled time, join via Zoom, Google Meet or WhatsApp video. Our Purohit/Pandit performs the ceremony live.' },
   { icon:'🙏', title:'3. Receive Prasad', desc:'Post-ceremony, a puja report and digital prasad blessing are shared. Physical prasad can be couriered worldwide.' },
 ]
