@@ -632,13 +632,13 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
  },
  "pandakkal-pooja": {
   "about": [
-   "Pandakkal Pooja is the process of Erecting a bamboo pole in front of the house to remove the evil Drishti so that both bride and groom get the blessings of the divine and the family can proceed with other marriage procedures.",
-   "Pandakkal Pooja should perform a day before the marriage. The familial Lord is represented symbolically by a bamboo pole, which is a portrayal of fertility. It is a short program where the parents of the bride and groom parents offer prayers surrounded by their relatives to the ancestral deity for a smooth marriage process.",
-   "Pandakkal Pooja is the process of \"Erecting a bamboo in front of the house to remove the evil Drishti\" that may come on the bride or groom and get the blessings for Lord. Manjal and Kumkum are used to decorate the pole."
+   "Mantapa Pooja is the process of Erecting a bamboo pole in front of the house to remove the evil Drishti so that both bride and groom get the blessings of the divine and the family can proceed with other marriage procedures.",
+   "Mantapa Pooja should perform a day before the marriage. The familial Lord is represented symbolically by a bamboo pole, which is a portrayal of fertility. It is a short program where the parents of the bride and groom parents offer prayers surrounded by their relatives to the ancestral deity for a smooth marriage process.",
+   "Mantapa Pooja is the process of \"Erecting a bamboo in front of the house to remove the evil Drishti\" that may come on the bride or groom and get the blessings for Lord. Manjal and Kumkum are used to decorate the pole."
   ],
   "sections": [
    {
-    "heading": "When to Perform Pandakkal Pooja?",
+    "heading": "When to Perform Mantapa Pooja?",
     "paras": [],
     "items": [
      "Generally, this ceremony is done a day before the marriage."
@@ -6950,7 +6950,7 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
  },
  "samaradhanai": {
   "about": [
-   "Samaradhanai is performed before the ceremonies like marriages, Upanayanams and After spiritual Yatras like Kasi yatras. Its a thanks giving ceremony to god and kula devata for completing our yatras or ceremonies Happily."
+   "Vaikunta Samaradhane / Kailasa Ganaraadhane Pooja is performed before the ceremonies like marriages, Upanayanams and After spiritual Yatras like Kasi yatras. Its a thanks giving ceremony to god and kula devata for completing our yatras or ceremonies Happily."
   ],
   "sections": [],
   "insights": [
@@ -6998,12 +6998,12 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     "pandits": 1,
     "label": "1 Purohit + Pooja Samagries",
     "summary": [
-     "In Basic package 1 Purohit will come and perform the Samaradhanai. Pooja procedure will be around 30 to 45 minutes. After the Pooja the same purohit can be given Annadanam."
+     "In Basic package 1 Purohit will come and perform the pooja. Pooja procedure will be around 30 to 45 minutes. After the Pooja the same purohit can be given Annadanam."
     ],
     "procedure": [
      "Ganapathi Pooja",
      "Kuladevatha Pooja",
-     "Samaradhanai Sankalpam",
+     "Sankalpam",
      "Punyahavachanam",
      "Brahmana Annadanam",
      "Asheervadam"
@@ -7015,12 +7015,12 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     "pandits": 1,
     "label": "1 Purohit + 5 Brahmins + Pooja Samagries",
     "summary": [
-     "In Standard package 1 Purohit will come and perform the Samaradhanai along with 5 brahmins for Bhojanam. Pooja procedure will be around 1 hour."
+     "In Standard package 1 Purohit will come and perform the pooja along with 5 brahmins for Bhojanam. Pooja procedure will be around 1 hour."
     ],
     "procedure": [
      "Ganapathi Pooja",
      "Kuladevatha Pooja",
-     "Samaradhanai Sankalpam",
+     "Sankalpam",
      "Punyahavachanam",
      "Brahmana Annadanam",
      "Asheervadam"
@@ -7032,12 +7032,12 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     "pandits": 1,
     "label": "1 Purohit + 9 Brahmins + Pooja Samagries",
     "summary": [
-     "In Premium package 1 Purohit will come and perform the Samaradhanai along with 9 brahmins for Bhojanam. It will be performed in a grand way, Pooja procedure will be around 1:00 to 1:30 hrs."
+     "In Premium package 1 Purohit will come and perform the pooja along with 9 brahmins for Bhojanam. It will be performed in a grand way, Pooja procedure will be around 1:00 to 1:30 hrs."
     ],
     "procedure": [
      "Ganapathi Pooja",
      "Kuladevatha Pooja",
-     "Samaradhanai Sankalpam",
+     "Sankalpam",
      "Punyahavachanam",
      "Brahmana Annadanam",
      "Asheervadam"

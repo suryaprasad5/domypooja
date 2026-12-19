@@ -111,11 +111,11 @@ export const CATEGORY_SA: Record<string, string> = {
 export const SERVICE_SA: Record<string, string> = {
   'pumsavana': 'पुंसवनम्',
   'ritu-shanti': 'ऋतुशान्तिः',
-  'pandakkal-pooja': 'पन्दक्कल्पूजा',
+  'pandakkal-pooja': 'मण्टप पूजा',
   'ayyappa-pooja': 'अय्यप्पस्वामिपूजा',
   'bhagavathi-seva': 'भगवतीसेवापूजा',
   'krishna-janmashtami': 'कृष्णजन्माष्टमीपूजा',
-  'samaradhanai': 'समाराधना',
+  'samaradhanai': 'वैकुण्ठ समाराधने / कैलास गणाराधने पूजा',
   'srimad-bhagavatam': 'श्रीमद्भागवतपारायणम्',
   'veda-parayanam': 'वेदपारायणम्',
   'gayatri-homa': 'गायत्रीहोमः',

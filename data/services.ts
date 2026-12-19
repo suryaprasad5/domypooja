@@ -37,7 +37,7 @@ export const SERVICES: PujaService[] = [
   // CEREMONIES (Samskaras highlighted)
   { id:'pumsavana', name:'Pumsavana', emoji:'🤰', category:'ceremonies', isSamskara:true },
   { id:'ritu-shanti', name:'Ritu Shanti (Age Attaining Ceremony)', emoji:'🌸', category:'ceremonies' },
-  { id:'pandakkal-pooja', name:'Pandakkal Pooja', emoji:'🎋', category:'ceremonies' },
+  { id:'pandakkal-pooja', name:'Mantapa Pooja', emoji:'🎋', category:'ceremonies' },
   { id:'aksharabhyasa',        name:'Aksharabhyasa',                      emoji:'✏️',           category:'ceremonies', isSamskara:true },
   { id:'annaprasana',          name:'Annaprasana',                        emoji:'🍚',    category:'ceremonies', badge:'popular', isSamskara:true, description:'Baby\'s first solid food ceremony — one of the 16 Shodasha Samskaras, performed in the 5th or 6th month.' },
   { id:'bhima-ratha-shanti',   name:'Bhima Ratha Shanti (70th Birthday)', emoji:'🎉', category:'ceremonies' },
@@ -60,7 +60,7 @@ export const SERVICES: PujaService[] = [
   { id:'ayyappa-pooja', name:'Ayyappa Swamy Pooja', emoji:'🕉️', category:'poojas' },
   { id:'bhagavathi-seva', name:'Bhagavathi Seva Pooja', emoji:'🌺', category:'poojas' },
   { id:'krishna-janmashtami', name:'Krishna Janmashtami Pooja', emoji:'🦚', category:'poojas', badge:'festival' },
-  { id:'samaradhanai', name:'Samaradhanai Pooja', emoji:'🍛', category:'poojas' },
+  { id:'samaradhanai', name:'Vaikunta Samaradhane / Kailasa Ganaraadhane Pooja', emoji:'🍛', category:'poojas' },
   { id:'srimad-bhagavatam', name:'Srimad Bhagavatam Parayanam', emoji:'📖', category:'poojas' },
   { id:'veda-parayanam', name:'Veda Parayanam', emoji:'📜', category:'poojas' },
   { id:'ananta-padmanabha',    name:'Ananta Padmanabha Vratha Pooja', emoji:'🐍',           category:'poojas' },
