@@ -31,7 +31,7 @@ export const post: BlogPost = {
     '## How the puja is done',
     '1. **Sankalpa and Ganapati Puja** — to begin without obstacles.',
     '2. **Kalasha sthapana** — invoking Varuna and the guardians of the directions; many homes add a short Navagraha Puja.',
-    '3. **Avahana and Shodashopachara Puja** — Satyanarayana is invited and worshipped through sixteen steps of hospitality: a seat, water, bath, cloth, sandal, flowers, incense, a lamp, food and aarti.',
+    '3. **Avahana and Shodashopachara Puja** — Satyanarayana is invited and worshipped through sixteen steps of hospitality: a seat, water, bath, cloth, chandan, flowers, incense, a lamp, food and aarti.',
     '4. **The katha** — the five chapters are read aloud while the family listens together.',
     '5. **Naivedya and Mangala Aarti** — the prasada is offered and the lamps are waved before the Lord.',
     '6. **Teertha and prasada** — shared with everyone present. Guests and the Purohit are fed, and a vow of gratitude is made.',

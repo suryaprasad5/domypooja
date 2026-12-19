@@ -28,9 +28,9 @@ export const CATEGORIES: Record<PujaCategory, { label: string; icon: string; des
 export const SHODASHA_SAMSKARAS = [
   'Garbhadhana', 'Pumsavana', 'Simantonnayana (Seemantha)',
   'Jatakarma', 'Namakarana', 'Nishkramana', 'Annaprasana',
-  'Chudakarma (Mundan)', 'Karnavedha (Ear Piercing)',
-  'Upanayana (Thread Ceremony)', 'Vedarambha', 'Samavartana',
-  'Vivaha (Marriage)', 'Vanaprastha', 'Sannyasa', 'Antyesti (Last Rites)',
+  'Chudakarma (Mundan)', 'Karnavedha (Ear Piercing)', 'Vidyarambha (Aksharabhyasa)',
+  'Upanayana (Thread Ceremony)', 'Vedarambha', 'Keshanta', 'Samavartana',
+  'Vivaha (Marriage)', 'Antyeshti (Last Rites)',
 ]
 
 export const SERVICES: PujaService[] = [
@@ -185,5 +185,11 @@ export const SERVICES: PujaService[] = [
 ]
 
 export const POPULAR = SERVICES.filter(s => s.badge === 'popular').slice(0, 8)
+// Samskaras shown in the order they occur in a lifetime
+const SAMSKARA_ORDER = ['pumsavana','seemantha','namakarana','annaprasana','chaula','karna-vedhana','aksharabhyasa','upanayana','upakarma','marriage']
 export const SAMSKARAS = SERVICES.filter(s => s.isSamskara)
+  .sort((a, b) => {
+    const ia = SAMSKARA_ORDER.indexOf(a.id), ib = SAMSKARA_ORDER.indexOf(b.id)
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
+  })
 

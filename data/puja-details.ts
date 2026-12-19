@@ -117,7 +117,7 @@ const LEGACY: Record<string, LegacyDetail> = {
       'Brings prosperity, auspiciousness and divine protection',
       'Clears negativity and fills the space with positive cosmic energy',
     ],
-    samagriByUs: ['Ganesha idol/photo', 'Durva grass (21 blades)', 'Red flowers (Hibiscus/Jaaswand)', 'Modak ingredients', 'Turmeric & Kumkum', 'Sandalwood paste', 'Panchamrit', 'Ghee & Camphor', 'Betel leaves & nuts'],
+    samagriByUs: ['Ganesha idol/photo', 'Durva grass (21 blades)', 'Red flowers (Hibiscus/Jaaswand)', 'Modak ingredients', 'Turmeric & Kumkum', 'Chandan paste', 'Panchamrit', 'Ghee & Camphor', 'Betel leaves & nuts'],
     samagriByYou: ['Puja plates & lamps', 'Mats', 'Water in vessel'],
     faq: [
       { q: 'Should Ganapathi Pooja be done before every other ritual?', a: 'Yes, Ganapathi Pooja (Vighna Vinayaka Pooja) is traditionally the first puja performed at the start of any ceremony to seek Ganesha\'s blessings and remove obstacles.' },
