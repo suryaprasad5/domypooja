@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { listProducts, SHOP_CATEGORIES, inr, placeholderFor } from '@/lib/shop'
 import { card, th, td, btn } from '@/components/admin/ui'
+import MovePhotosButton from '@/components/admin/MovePhotosButton'
 
 export default async function AdminProducts({ searchParams }: { searchParams: Promise<{ cat?: string; q?: string }> }) {
   const sp = await searchParams
@@ -18,6 +19,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
           </select>
           <button style={{ ...btn, background: 'white', color: 'var(--saffron-deep)', border: '1.5px solid var(--saffron)' }}>Filter</button>
         </form>
+        <MovePhotosButton />
         <Link href="/admin/products/new" style={btn}>+ Add product</Link>
       </div>
       <div style={{ ...card, padding: 0, overflowX: 'auto' }}>
