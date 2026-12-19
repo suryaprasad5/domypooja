@@ -8,6 +8,10 @@ export const maxDuration = 60
 
 /** One-time: copies /shop/photos/*.webp into R2 and points products at the R2 URLs. Safe to run again. */
 export async function POST(req: Request) {
+  try { return await run(req) } catch (e) { return bad(`Move failed: ${e instanceof Error ? e.message : 'unknown error'}`, 500) }
+}
+
+async function run(req: Request) {
   if (!(await requireAdmin())) return bad('Admin only', 403)
   if (!r2Enabled()) return bad('Cloudflare R2 is not configured yet', 400)
   const origin = new URL(req.url).origin

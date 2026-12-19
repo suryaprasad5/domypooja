@@ -16,10 +16,11 @@ export async function putR2(objectKey: string, body: ArrayBuffer | Uint8Array, c
   const e = env()
   if (!r2Enabled()) throw new Error('R2 is not configured')
   const client = new AwsClient({ accessKeyId: e.key!, secretAccessKey: e.secret!, service: 's3', region: 'auto' })
+  const bytes = body instanceof Uint8Array ? body : new Uint8Array(body)
   const res = await client.fetch(`https://${e.account}.r2.cloudflarestorage.com/${e.bucket}/${objectKey}`, {
     method: 'PUT',
-    body: body as BodyInit,
-    headers: { 'Content-Type': contentType, 'Cache-Control': 'public, max-age=31536000, immutable' },
+    body: bytes as unknown as BodyInit,
+    headers: { 'Content-Type': contentType, 'Content-Length': String(bytes.byteLength), 'Cache-Control': 'public, max-age=31536000, immutable' },
   })
   if (!res.ok) throw new Error(`R2 upload failed (${res.status})`)
   return `${e.pub}/${objectKey}`
