@@ -21,10 +21,10 @@ const TIMELINE = [
   */
 ]
 const TEAM = [
-  { i:'S', name:'Sri. Surya Prasad C A',          role:'CEO & Co-Founder',         bio:' 18 years in tech. Passionate about preserving Indian cultural traditions. Man behind the idea and who built this website', g:'linear-gradient(135deg,var(--saffron),#C2540A)' },
-  { i:'R', name:'Shrimati Rupalakshmi R',    role:'Finance Head & Co-Founder',         bio:'Co-founder and entrepreneur who leads finance at DoMyPooja, from accounts and budgeting to payments and compliance, keeping every booking and order transparent and well managed.', g:'linear-gradient(135deg,#0F766E,#0D5C55)' },
-  { i:'S', name:'Veda Brahma Sri. Sriharsha Sharma',           role:'Human Resource Head',  bio:'Veda scholar with deep roots in the Purohit/Pandit community across South India.', g:'linear-gradient(135deg,#B45309,#92400E)' },
-  { i:'G', name:'Sri. Gurudatta Sharma',        role:'Operations Head',bio:'10+ years in customer success. Champion of our zero-stress ceremony philosophy.', g:'linear-gradient(135deg,#7C3AED,#4C1D95)' },
+  { i:'S', name:'Sri. Surya Prasad C A',          role:{ deva:'मुख्यकार्यकारी संस्थापकाधिकारी', iast:'Mukhyakāryakārī Saṃsthāpakādhikārī' },         bio:' 18 years in tech. Passionate about preserving Indian cultural traditions. Man behind the idea and who built this website', g:'linear-gradient(135deg,var(--saffron),#C2540A)' },
+  { i:'R', name:'Shrimati Rupalakshmi R',    role:{ deva:'वित्तप्रमुखः', iast:'Vittapramukhaḥ' },         bio:'Co-founder and entrepreneur who leads finance at DoMyPooja, from accounts and budgeting to payments and compliance, keeping every booking and order transparent and well managed.', g:'linear-gradient(135deg,#0F766E,#0D5C55)' },
+  { i:'S', name:'Veda Brahma Sri. Sriharsha Sharma',           role:{ deva:'मानवसंसाधनप्रमुखः', iast:'Mānavasaṃsādhanapramukhaḥ' },  bio:'Veda scholar with deep roots in the Purohit/Pandit community across South India.', g:'linear-gradient(135deg,#B45309,#92400E)' },
+  { i:'G', name:'Sri. Gurudatta Sharma',        role:{ deva:'कार्यसञ्चालनप्रमुखः', iast:'Kāryasañcālanapramukhaḥ' },bio:'10+ years in customer success. Champion of our zero-stress ceremony philosophy.', g:'linear-gradient(135deg,#7C3AED,#4C1D95)' },
 ]
 
 export default function AboutPage() {
@@ -126,7 +126,10 @@ export default function AboutPage() {
                 <div style={{ width:52,height:52,borderRadius:'50%',background:t.g,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'var(--font-display)',fontSize:'1.4rem',fontWeight:700,color:'white',flexShrink:0 }}>{t.i}</div>
                 <div>
                   <div style={{ fontFamily:'var(--font-display)',fontSize:'1rem',fontWeight:700,color:'var(--text-dark)',marginBottom:2 }}>{t.name}</div>
-                  <div style={{ fontSize:'0.75rem',color:'#0F766E',fontWeight:600,marginBottom:6 }}>{t.role}</div>
+                  <div style={{ marginBottom:6 }}>
+                    <div style={{ fontFamily:'var(--font-devan)',fontSize:'0.9rem',color:'#0F766E',fontWeight:700,lineHeight:1.4 }}>{t.role.deva}</div>
+                    <div style={{ fontSize:'0.75rem',color:'#0F766E',fontStyle:'italic',fontWeight:500 }}>{t.role.iast}</div>
+                  </div>
                   <div style={{ fontSize:'0.8rem',color:'var(--text-muted)',lineHeight:1.5 }}>{t.bio}</div>
                 </div>
               </div>
