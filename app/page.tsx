@@ -10,6 +10,7 @@ import Events from '@/components/home/Events'
 import Testimonials from '@/components/home/Testimonials'
 import BlogPreview from '@/components/home/BlogPreview'
 import FreeToolsCta from '@/components/home/FreeToolsCta'
+import FreeToolsHighlight from '@/components/home/FreeToolsHighlight'
 import InstallApp from '@/components/shared/InstallApp'
 import PanditCta from '@/components/home/PanditCta'
 import RevealOnScroll from '@/components/shared/RevealOnScroll'
@@ -21,6 +22,7 @@ export default function HomePage() {
     <>
       <Hero />
       <StatsBar />
+      <FreeToolsHighlight />
       <InstallApp />
       <RevealOnScroll><ServiceTypes /></RevealOnScroll>
       <ShlokaBand quote={Q.satyam} />

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { Sa } from '@/components/shared/Sa'
 import { TITLES } from '@/data/sanskrit'
+import PickerSelect from '@/components/shared/PickerSelect'
 
 const YagnaKunda = dynamic(() => import('./YagnaKunda'), { ssr: false })
 
@@ -176,18 +177,10 @@ function HeroSearch({ puja, city, setPuja, setCity, onBook, mobile }: {
       maxWidth: mobile ? '100%' : 560,
       marginBottom: mobile ? 18 : 22,
     }}>
-      <select aria-label="Select a pooja" value={puja} onChange={e => setPuja(e.target.value)} style={control}>
-        <option value="">🙏 Select a Pooja</option>
-        {PUJAS.map(p => <option key={p}>{p}</option>)}
-      </select>
-      <select aria-label="Select a city" value={city} onChange={e => setCity(e.target.value)} style={control}>
-        <option value="">📍 Select City</option>
-        {ALL_CITIES.map(c => (
-          <option key={c.name} value={c.available ? c.name : `soon-${c.name}`} disabled={!c.available}>
-            {c.available ? c.name : `${c.name} — Coming Soon`}
-          </option>
-        ))}
-      </select>
+      <PickerSelect ariaLabel="Select a pooja" title="Select a Pooja" placeholder="🙏 Select a Pooja" value={puja} onChange={setPuja}
+        options={PUJAS.map(p => ({ value: p, label: p }))} style={control} />
+      <PickerSelect ariaLabel="Select a city" title="Select a City" placeholder="📍 Select City" value={city} onChange={setCity}
+        options={ALL_CITIES.map(c => ({ value: c.name, label: c.available ? c.name : `${c.name} — Coming Soon`, disabled: !c.available }))} style={control} />
       <button onClick={onBook} style={{
         flex: mobile ? 'none' : '0 0 auto', height: 44, padding: '0 22px', whiteSpace: 'nowrap',
         background:'linear-gradient(135deg,var(--saffron),var(--saffron-deep))',
