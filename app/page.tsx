@@ -20,9 +20,9 @@ import { Q } from '@/data/quotes'
 export default function HomePage() {
   return (
     <>
+      <FreeToolsHighlight />
       <Hero />
       <StatsBar />
-      <FreeToolsHighlight />
       <InstallApp />
       <RevealOnScroll><ServiceTypes /></RevealOnScroll>
       <ShlokaBand quote={Q.satyam} />

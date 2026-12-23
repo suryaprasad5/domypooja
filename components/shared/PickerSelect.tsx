@@ -1,10 +1,11 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 export interface PickerOption { value: string; label: string; disabled?: boolean }
 
 /**
- * Drop-in replacement for a native <select>. Android Chrome opens native selects as a
+ * Select that is native everywhere except Android. Android Chrome opens native selects as a
  * near full-screen sheet; this one opens a compact bottom sheet on phones (max ~55% of the
  * screen) and a small dropdown on larger screens, so it looks the same on every device.
  */
@@ -16,6 +17,8 @@ export default function PickerSelect({ value, onChange, options, placeholder, ar
   const [rect, setRect] = useState<{ left: number; top: number; width: number } | null>(null)
   const [phone, setPhone] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
+  const [android, setAndroid] = useState(false)
+  useEffect(() => { setAndroid(/Android/i.test(navigator.userAgent)) }, [])
 
   useEffect(() => {
     if (!open) return
@@ -52,6 +55,16 @@ export default function PickerSelect({ value, onChange, options, placeholder, ar
     </div>
   )
 
+  // Everyone except Android keeps the browser's own dropdown (iOS shows a compact sheet already).
+  if (!android) {
+    return (
+      <select aria-label={ariaLabel} value={value} onChange={e => onChange(e.target.value)} style={style}>
+        <option value="">{placeholder}</option>
+        {options.map(o => <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>)}
+      </select>
+    )
+  }
+
   return (
     <>
       <button ref={btn} type="button" aria-label={ariaLabel} aria-haspopup="listbox" aria-expanded={open} onClick={toggle}
@@ -59,12 +72,12 @@ export default function PickerSelect({ value, onChange, options, placeholder, ar
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>{shown ? shown.label : placeholder}</span>
         <span aria-hidden style={{ fontSize: '0.7rem', opacity: 0.6, flexShrink: 0 }}>▾</span>
       </button>
-      {open && (
+      {open && createPortal(
         <>
-          <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 1000, background: phone ? 'rgba(0,0,0,0.35)' : 'transparent' }} />
+          <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 100000, background: phone ? 'rgba(0,0,0,0.35)' : 'transparent' }} />
           {phone ? (
             <div style={{
-              position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 1001, background: 'white', borderRadius: '18px 18px 0 0',
+              position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 100001, background: 'white', borderRadius: '18px 18px 0 0',
               maxHeight: '55dvh', display: 'flex', flexDirection: 'column', boxShadow: '0 -8px 30px rgba(0,0,0,0.2)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: '1px solid var(--border-warm, #F3E8DC)' }}>
@@ -76,12 +89,13 @@ export default function PickerSelect({ value, onChange, options, placeholder, ar
             </div>
           ) : (
             <div style={{
-              position: 'fixed', left: rect?.left ?? 0, top: rect?.top ?? 0, width: Math.max(rect?.width ?? 240, 240), zIndex: 1001,
+              position: 'fixed', left: rect?.left ?? 0, top: rect?.top ?? 0, width: Math.max(rect?.width ?? 240, 240), zIndex: 100001,
               background: 'white', borderRadius: 12, border: '1px solid var(--border-warm, #F3E8DC)', boxShadow: '0 12px 32px rgba(0,0,0,0.16)',
               maxHeight: 300, overflowY: 'auto', overscrollBehavior: 'contain',
             }}>{list}</div>
           )}
-        </>
+        </>,
+        document.body
       )}
     </>
   )
