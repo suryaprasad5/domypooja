@@ -35,7 +35,7 @@ export default function LoginForm() {
   }
 
   return (
-    <AuthShell title="Welcome back" subtitle="Log in to view your bookings, cart and saved details.">
+    <AuthShell title="Welcome to DoMyPooja" subtitle="Log in or create your account to book poojas, shop and save your details.">
       <form onSubmit={submit}>
         {error && <div style={errorBox} role="alert">{error}</div>}
         <div style={{ marginBottom: 16 }}>

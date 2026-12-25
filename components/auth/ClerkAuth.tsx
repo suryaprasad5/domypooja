@@ -6,8 +6,8 @@ export default function ClerkAuth({ mode, next }: { mode: 'login' | 'signup'; ne
   const common = { routing: 'hash' as const, forceRedirectUrl: next }
   return (
     <AuthShell
-      title={mode === 'login' ? 'Welcome back' : 'Create your account'}
-      subtitle={mode === 'login' ? 'Log in to view your bookings, cart and saved details.' : 'Sign up to book poojas and order from Pooja Bhandar. We will verify your email.'}>
+      title={mode === 'login' ? 'Welcome to DoMyPooja' : 'Create your account'}
+      subtitle={mode === 'login' ? 'Log in or create your account to book poojas, shop and save your details.' : 'Sign up to book poojas and order from Pooja Bhandar. We will verify your email.'}>
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         {mode === 'login'
           ? <SignIn {...common} signUpUrl="/signup" />
