@@ -6,11 +6,11 @@ import NativeInit from '@/components/shared/NativeInit'
 import WhatsAppFab from '@/components/shared/WhatsAppFab'
 
 export const metadata: Metadata = {
-  title: 'DoMyPooja — Book Verified Pandits for Sacred Ceremonies',
+  title: 'DoMyPooja — Book Verified Purohits and Pandits for Sacred Ceremonies',
   applicationName: 'DoMyPooja',
   appleWebApp: { capable: true, title: 'DoMyPooja', statusBarStyle: 'default' },
   icons: { icon: '/icon-192.png', apple: '/apple-touch-icon.png' },
-  description: 'Book verified Pandits and Purohits for Puja, Homa & rituals across 30+ Indian cities. Complete samagri included. 85,000+ pujas performed.',
+  description: 'Book verified Purohits and Pandits for Pooja, Homa and rituals in and around Bengaluru. Saamagri arranged if opted. Free Muhurtam for all users.',
 }
 
 export const viewport: Viewport = { themeColor: '#F97316' }
