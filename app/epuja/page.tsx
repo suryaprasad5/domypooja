@@ -2,6 +2,11 @@ import Link from 'next/link'
 import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
 import { Sa, SaInline } from '@/components/shared/Sa'
+
+export const metadata = {
+  title: 'E-Pooja — Live Online Pooja with a Purohit | DoMyPooja',
+  description: 'Have your pooja performed live online by a verified Purohit/Pandit over video call, wherever you are.',
+}
 const HOW = [
   { icon:'📋', title:'1. Choose Your Puja', desc:'Tell us which pooja you want performed online. Choose your preferred date and time based on your timezone.' },
   { icon:'📹', title:'2. Join the Live Stream', desc:'At the scheduled time, join via Zoom, Google Meet or WhatsApp video. Our Purohit/Pandit performs the ceremony live.' },

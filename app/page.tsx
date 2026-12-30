@@ -12,6 +12,7 @@ import BlogPreview from '@/components/home/BlogPreview'
 import FreeToolsCta from '@/components/home/FreeToolsCta'
 import FreeToolsHighlight from '@/components/home/FreeToolsHighlight'
 import InstallApp from '@/components/shared/InstallApp'
+import HomeFaq from '@/components/home/HomeFaq'
 import PanditCta from '@/components/home/PanditCta'
 import RevealOnScroll from '@/components/shared/RevealOnScroll'
 import { ShlokaBand } from '@/components/shared/SanskritQuote'
@@ -36,6 +37,7 @@ export default function HomePage() {
       <RevealOnScroll><Testimonials /></RevealOnScroll>
       <ShlokaBand quote={Q.purnam} />
       <RevealOnScroll><BlogPreview /></RevealOnScroll>
+      <HomeFaq />
       <PanditCta />
     </>
   )

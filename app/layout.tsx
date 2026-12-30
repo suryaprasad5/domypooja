@@ -6,6 +6,8 @@ import NativeInit from '@/components/shared/NativeInit'
 import WhatsAppFab from '@/components/shared/WhatsAppFab'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://domypooja.com'),
+  alternates: { canonical: './' }, // each page points Google to its own domypooja.com address
   title: 'DoMyPooja — Book Verified Purohits and Pandits for Sacred Ceremonies',
   applicationName: 'DoMyPooja',
   appleWebApp: { capable: true, title: 'DoMyPooja', statusBarStyle: 'default' },

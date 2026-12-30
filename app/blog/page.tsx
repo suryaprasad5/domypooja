@@ -3,6 +3,11 @@ import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
 import { Sa, SaInline } from '@/components/shared/Sa'
 import { POSTS as BLOG, readMinutes } from '@/data/blog'
+
+export const metadata = {
+  title: 'Pooja & Homa Guides — DoMyPooja Blog',
+  description: 'Simple guides to Griha Pravesh, Satyanarayana Pooja, Ganapati Homa, Navagraha and the Samskaras.',
+}
 const ALL = BLOG.map(p => ({ slug: p.slug, emoji: p.emoji, bg: p.bg, cat: p.category, date: p.date, title: p.title, excerpt: p.excerpt, mins: readMinutes(p) }))
 const FEATURED = ALL[0]
 const POSTS = ALL.slice(1)

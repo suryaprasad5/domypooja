@@ -2,6 +2,11 @@ import PujaDetailClient from '@/components/services/PujaDetailClient'
 import { SERVICES } from '@/data/services'
 import type { PujaDetail } from '@/data/puja-details'
 
+export const metadata = {
+  title: 'Office Pooja Subscription in Bengaluru | DoMyPooja',
+  description: 'Regular poojas at your office by a verified Purohit/Pandit in and around Bengaluru.',
+}
+
 export default function OfficeSubscriptionPage() {
   const puja = SERVICES.find(s => s.id === 'office-subscription')!
   const detail: PujaDetail = {

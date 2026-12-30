@@ -4,6 +4,16 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import PujaDetailClient from '@/components/services/PujaDetailClient'
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const s = SERVICES.find(x => x.id === id)
+  if (!s) return {}
+  return {
+    title: `${s.name} in Bengaluru — Book a Purohit | DoMyPooja`,
+    description: `Book a verified Purohit/Pandit for ${s.name} in and around Bengaluru. Saamagri arranged if opted. Free Muhurtam for all users.`,
+  }
+}
+
 export function generateStaticParams() {
   return SERVICES.map(s => ({ id: s.id }))
 }

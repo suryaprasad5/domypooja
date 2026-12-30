@@ -3,6 +3,11 @@ import SanskritQuote from '@/components/shared/SanskritQuote'
 import { Q } from '@/data/quotes'
 import { Sa, SaInline } from '@/components/shared/Sa'
 
+export const metadata = {
+  title: 'About DoMyPooja — Verified Purohits in Bengaluru',
+  description: 'Meet the team behind DoMyPooja, the Bengaluru platform to book verified Purohits and Pandits for Poojas, Homas and Samskaras.',
+}
+
 const VALUES = [
   { icon:'🕉️', name:'Authenticity',          desc:'Every ceremony is conducted exactly as per regional customs and scriptures — no shortcuts.' },
   { icon:'✅', name:'Trust & Verification',   desc:'Every Purohit/Pandit undergoes thorough background verification and Vedic knowledge assessment.' },
