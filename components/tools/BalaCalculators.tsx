@@ -120,7 +120,7 @@ export default function BalaCalculators() {
       <section style={card} aria-labelledby="chandra">
         <h2 id="chandra" style={h2}>Chandrabala Calculator</h2>
         <Meaning>
-          <p><strong>Chandrabala</strong> is the strength and favourable position of the Moon at a given time, counted from your birth Moon sign (Rashi). It is an important factor in muhurta. The Moon is generally considered auspicious in the 1st (Janma), 3rd, 6th, 7th, 10th and 11th from your Rashi, and inauspicious in the 2nd, 4th, 5th, 8th, 9th and 12th.</p>
+          <p><strong>Chandrabala</strong> is the strength and favourable position of the Moon at a given time, counted from your birth Moon sign (Rashi). It is an important factor in muhurta. The Moon is generally considered auspicious in the 1st (Janma), 3rd, 6th, 7th, 8th, 10th and 11th from your Rashi, and inauspicious in the 2nd, 4th, 5th, 9th and 12th.</p>
           <p style={{ marginTop: 8 }}><strong>How to use:</strong> select your Rashi and the Rashi where the Moon is placed on the day (see the Panchanga).</p>
         </Meaning>
         <label htmlFor="c-r" style={label}>Your Rashi</label>
