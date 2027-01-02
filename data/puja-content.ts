@@ -316,8 +316,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum (1 Day)",
-    "tier": "Platinum",
+    "name": "Diamond (1 Day)",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + Satyanarayana Pooja",
     "summary": [
@@ -338,8 +338,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum (2 Days)",
-    "tier": "Platinum",
+    "name": "Diamond (2 Days)",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + Satyanarayana Pooja",
     "summary": [
@@ -431,8 +431,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 2,
     "label": "2 Purohits + 1 achary + All Pooja Materials",
     "summary": [],
@@ -1003,8 +1003,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum (11 Purohits)",
-    "tier": "Platinum",
+    "name": "Diamond (11 Purohits)",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + Pooja Samagries",
     "summary": [
@@ -1026,8 +1026,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum (2 Days)",
-    "tier": "Platinum",
+    "name": "Diamond (2 Days)",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "2 Days: 11 Purohits + Pooja Samagries",
     "summary": [
@@ -1179,8 +1179,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum (11 Purohits)",
-    "tier": "Platinum",
+    "name": "Diamond (11 Purohits)",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + Pooja Samagries",
     "summary": [
@@ -1202,8 +1202,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum (2 Days)",
-    "tier": "Platinum",
+    "name": "Diamond (2 Days)",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "2 Days: 11 Purohits + Pooja Samagries",
     "summary": [
@@ -1304,8 +1304,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 4,
     "label": "4 Purohits + All Pooja Materials",
     "summary": [],
@@ -1521,8 +1521,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + Nava Chandi Parayana & Homam + Grand Alankaram",
     "summary": [
@@ -1638,8 +1638,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 1008 Japa Avartis + Grand alankaram",
     "summary": [
@@ -1751,8 +1751,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -1900,8 +1900,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + 21000 Japa Avartis+ Danam",
     "summary": [
@@ -2000,8 +2000,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -2114,8 +2114,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -2226,8 +2226,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -2434,8 +2434,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 5,
     "label": "5 Purohits + 4000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -2550,8 +2550,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 5,
     "label": "5 Purohits + 4000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -2668,8 +2668,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 5,
     "label": "5 Purohits + 4000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -2769,8 +2769,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -2883,8 +2883,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -2985,8 +2985,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -3085,8 +3085,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -3203,8 +3203,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -3443,8 +3443,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -3573,8 +3573,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 9,
     "label": "9 Purohits + 11000 Japa Avartis",
     "summary": [
@@ -3701,8 +3701,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits +108 Sri Sukta Homam",
     "summary": [
@@ -3819,8 +3819,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 2000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -3941,8 +3941,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + Pooja Samagries",
     "summary": [
@@ -4058,8 +4058,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -4173,8 +4173,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -4287,8 +4287,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -4408,8 +4408,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + All Pooja Materials",
     "summary": [
@@ -4532,8 +4532,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + All Pooja Materials",
     "summary": [
@@ -4641,8 +4641,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + All Pooja Materials",
     "summary": [
@@ -4750,8 +4750,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + All Pooja Materials",
     "summary": [
@@ -4875,8 +4875,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + All Pooja Materials",
     "summary": [
@@ -5000,8 +5000,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + All Pooja Materials",
     "summary": [
@@ -5126,8 +5126,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + All Pooja Materials",
     "summary": [
@@ -5252,8 +5252,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + All Pooja Materials",
     "summary": [
@@ -5438,8 +5438,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -5557,8 +5557,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -5644,8 +5644,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 6,
     "label": "6 Purohits + All Pooja Materials",
     "summary": [],
@@ -5746,8 +5746,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -5849,8 +5849,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -6017,8 +6017,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 2,
     "label": "2 Purohits + All Pooja Materials",
     "summary": [],
@@ -6272,8 +6272,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 5,
     "label": "5 Purohits + Navachandi Parayanam",
     "summary": [
@@ -6611,8 +6611,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 11,
     "label": "11 Purohits + 108 Lalitha Sahasranamam Parayanam",
     "summary": [
@@ -6720,8 +6720,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 4,
     "label": "4 Purohits + Grand Pooja with Alankaram",
     "summary": [
@@ -7027,8 +7027,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 1,
     "label": "1 Purohit + 9 Brahmins + Pooja Samagries",
     "summary": [
@@ -7122,8 +7122,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 2,
     "label": "2 Purohits + Saraswati Pooja & Homam",
     "summary": [],
@@ -7213,8 +7213,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 2,
     "label": "2 Purohits + All Pooja Materials",
     "summary": [],
@@ -7522,8 +7522,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 7,
     "label": "7 Purohits + 7000 Japa Avartis + Grand alankaram",
     "summary": [
@@ -7990,8 +7990,8 @@ export const PUJA_CONTENT: Record<string, PujaContent> = {
     ]
    },
    {
-    "name": "Platinum",
-    "tier": "Platinum",
+    "name": "Diamond",
+    "tier": "Diamond",
     "pandits": 1,
     "label": "1 Purohit + 5 Brahmins & All Pooja Materials",
     "summary": [],

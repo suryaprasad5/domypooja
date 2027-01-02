@@ -1,7 +1,7 @@
 export interface PujaPackage {
   /** Name shown to the customer and stored in the cart, e.g. "Silver" or "Gold (2 Days)". */
   name: string
-  tier: 'Silver' | 'Gold' | 'Platinum' | null
+  tier: 'Silver' | 'Gold' | 'Diamond' | null
   pandits: number
   /** Short description, e.g. "2 Purohits + All Pooja Materials". */
   label: string
@@ -167,7 +167,7 @@ const LEGACY: Record<string, LegacyDetail> = {
       'Grants longevity, vitality and overall wellbeing',
       'Liberates from the cycle of suffering and bestows moksha',
     ],
-    samagriByUs: ['Homa kunda & Saamagri', 'Sesame seeds (Til)', 'Sacred herbs (Aushadi)', 'Ghee', 'Samidha (wood)', 'Bilva leaves', 'Vibhuti', 'Mrutyunjaya Yantra (in Platinum)'],
+    samagriByUs: ['Homa kunda & Saamagri', 'Sesame seeds (Til)', 'Sacred herbs (Aushadi)', 'Ghee', 'Samidha (wood)', 'Bilva leaves', 'Vibhuti', 'Mrutyunjaya Yantra (in Diamond)'],
     samagriByYou: ['Mats & seating', 'Water containers', 'Plates for Prasad'],
     faq: [
       { q: 'Can this homa be performed for someone who is ill?', a: 'Yes, this is one of the primary purposes of Maha Mrityunjaya Homa. The Yajamana can be present or the homa can be performed on their behalf with their name and Nakshatra (Sankalpa).' },
@@ -343,7 +343,7 @@ const LEGACY: Record<string, LegacyDetail> = {
       'Improves health, wealth, relationships and career simultaneously',
       'Provides comprehensive astrological protection for the entire family',
     ],
-    samagriByUs: ['9-color cloths (Navagraha Vastra)', 'Navadhanya (9 grains)', 'Specific flowers for each graha', 'Homa Saamagri', 'Ghee & Til', 'Samidha', 'Navagraha Yantra (Platinum)'],
+    samagriByUs: ['9-color cloths (Navagraha Vastra)', 'Navadhanya (9 grains)', 'Specific flowers for each graha', 'Homa Saamagri', 'Ghee & Til', 'Samidha', 'Navagraha Yantra (Diamond)'],
     samagriByYou: ['Mats & seating', 'Water containers', 'Plates for Prasad'],
     faq: [
       { q: 'Should I get a horoscope reading before Navagraha Homa?', a: 'It is recommended. A horoscope reading helps identify which specific Graha is most afflicted. This allows us to perform more targeted Japa for that planet within the homa. We can arrange an astrology consultation along with booking.' },

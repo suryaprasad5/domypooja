@@ -28,7 +28,7 @@ export function buildOrderMessage(o: WaOrder): string {
   lines.push('')
   lines.push('*Poojas:*')
   o.items.forEach((it, i) => {
-    const extra = it.packageName ? (/^(Silver|Gold|Platinum)/.test(it.packageName) ? `${it.packageName} package` : it.packageName) : ''
+    const extra = it.packageName ? (/^(Silver|Gold|Diamond|Platinum)/.test(it.packageName) ? `${it.packageName} package` : it.packageName) : ''
     lines.push(`${i + 1}. ${it.serviceName}${extra ? ` (${extra})` : ''}`)
   })
   lines.push('')

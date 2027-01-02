@@ -154,7 +154,7 @@ export default function CartClient({ initialItems, initialProducts, defaults }: 
                   <Link href={`/puja/${i.serviceId}`} style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-dark)', textDecoration: 'none' }}>{i.serviceName}</Link>
                   <SaName id={i.serviceId} size="xs" mb={2} />
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-faint)', marginTop: 2 }}>
-                    {i.packageName ? `${i.packageName}${/^(Silver|Gold|Platinum)/.test(i.packageName) ? ' package' : ''}` : 'Quotation on request'}
+                    {i.packageName ? `${i.packageName}${/^(Silver|Gold|Diamond|Platinum)/.test(i.packageName) ? ' package' : ''}` : 'Quotation on request'}
                   </div>
                 </div>
                 <button onClick={() => remove(i.serviceId)} aria-label={`Remove ${i.serviceName}`} style={{ background: 'none', border: '1.5px solid var(--border)', borderRadius: 999, padding: '5px 12px', color: 'var(--text-muted)', fontSize: '0.76rem', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>Remove</button>

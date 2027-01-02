@@ -65,8 +65,8 @@ export default function OfficeSubscriptionPage() {
         ],
       },
       {
-        name: 'Platinum',
-        tier: 'Platinum',
+        name: 'Diamond',
+        tier: 'Diamond',
         pandits: 1,
         label: 'Custom per event',
         procedure: [],
@@ -83,7 +83,7 @@ export default function OfficeSubscriptionPage() {
     faq: [
       { q: 'How is the subscription billed?', a: 'Billing is monthly. We share a detailed pooja calendar at the start of each month so you know exactly what is planned. A quotation is shared based on your location, team size and requirements.' },
       { q: 'Can we customise which poojas are included?', a: 'Absolutely. We work with you to create a calendar that matches your business tradition, regional customs and preferred festivals.' },
-      { q: 'Is Saamagri included?', a: 'Saamagri is arranged in Gold and Platinum plans. For the Silver plan, Saamagri is available on request. Alankara/Decoration is available on request.' },
+      { q: 'Is Saamagri included?', a: 'Saamagri is arranged in Gold and Diamond plans. For the Silver plan, Saamagri is available on request. Alankara/Decoration is available on request.' },
       { q: 'Which areas in Bengaluru do you cover?', a: 'We currently cover all areas within Bengaluru. Contact us with your office address and we will confirm availability and assign a nearby Purohit/Pandit.' },
     ],
   }

@@ -10,7 +10,7 @@ import { CATEGORY_QUOTES } from '@/data/quotes'
 import { Sa, SaName } from '@/components/shared/Sa'
 
 const TABS = ['Overview', 'Packages', 'Procedure', 'Samagri', 'FAQs']
-const tierIcon = (name: string) => (name.startsWith('Silver') ? '🥈' : name.startsWith('Gold') ? '🥇' : name.startsWith('Platinum') ? '💎' : '🪔')
+const tierIcon = (name: string) => (name.startsWith('Silver') ? '🥈' : name.startsWith('Gold') ? '🥇' : name.startsWith('Diamond') ? '💎' : '🪔')
 
 export default function PujaDetailClient({
   puja, detail, related,
